@@ -4,6 +4,7 @@
   {
    "id": "intro",
    "title": "Introduction",
+   "audio": "introduction/intro_narration.m4a",
    "pages": [
     {
      "label": "Page 2",
@@ -48,6 +49,7 @@
   {
    "id": "dec-01",
    "title": "1st of December",
+   "audio": "dec-01/dec_1_narration.m4a",
    "pages": [
     {
      "images": [

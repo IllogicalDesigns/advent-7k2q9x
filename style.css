@@ -147,3 +147,4 @@ body.loading #btn-mute{opacity:0;pointer-events:none}
 #tbl-tools{display:flex;flex-wrap:wrap;gap:6px;flex:1;justify-content:center}
 #tbl-tools.off{opacity:.35;pointer-events:none}
 #tbl-bar button{padding:10px 12px;min-width:44px;font-size:15px}
+#book-audio{width:100%;margin:0 0 16px}

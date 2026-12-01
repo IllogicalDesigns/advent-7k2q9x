@@ -1,7 +1,7 @@
 const $ = (id) => document.getElementById(id);
 let sections = [], sec = 0, idx = 0, base = '';
 
-export function hideBook() { $('book-page').hidden = true; }
+export function hideBook() { $('book-page').hidden = true; $('book-audio').pause(); }
 
 export async function showBook(name, secId) {
   let data;
@@ -19,11 +19,19 @@ export async function showBook(name, secId) {
   sec = Math.max(0, sections.findIndex((s) => s.id === secId)); idx = 0;
   renderTabs();
   render();
+  setAudio();
   $('book-page').hidden = false;
   $('book-page').scrollTop = 0;
 }
 
 const pagesOf = (s) => s.pages || (s.images || []).map((src) => ({ images: [src] }));
+
+// narration for the current section; it keeps playing while pages are flipped
+function setAudio() {
+  const a = $('book-audio'), src = sections[sec]?.audio;
+  a.pause();
+  if (src) { a.src = base + src; a.hidden = false; } else { a.removeAttribute('src'); a.load(); a.hidden = true; }
+}
 
 function renderTabs() {
   const tabs = $('book-tabs');
@@ -31,7 +39,7 @@ function renderTabs() {
   if (tabs.hidden) { tabs.replaceChildren(); return; }
   tabs.replaceChildren(...sections.map((s, i) => {
     const b = Object.assign(document.createElement('button'), { textContent: s.title });
-    b.addEventListener('click', () => { sec = i; idx = 0; renderTabs(); render(); $('book-page').scrollTop = 0; });
+    b.addEventListener('click', () => { sec = i; idx = 0; renderTabs(); render(); setAudio(); $('book-page').scrollTop = 0; });
     if (i === sec) b.classList.add('active');
     return b;
   }));
