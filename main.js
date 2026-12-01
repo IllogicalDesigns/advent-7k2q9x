@@ -245,6 +245,7 @@ async function enterRoom(id) {
 function showFound(id) {
   const meta = unlocked.get(id);
   markSeen(id);
+  refreshShimmer();
   const list = $('found-list');
   list.replaceChildren();
   let n = 0;
@@ -330,6 +331,62 @@ canvas.addEventListener('pointerup', (ev) => {
   if (unlocked.has(id)) { play('room_pressed'); location.hash = `/door/${id}`; }
   else { play('button_pressed', { rate: 0.7, gain: 0.7 }); toast('Nothing behind this door yet…'); wobble(id); }
 });
+
+// ---------- shimmer: the door(s) waiting to be opened sparkle on the box ----------
+const shimmer = new Map(); // id -> { plane, tex, ph }
+const calmMotion = matchMedia('(prefers-reduced-motion: reduce)').matches;
+const GLOW_LO = new THREE.Color(0x3a2a08), GLOW_HI = new THREE.Color(0x9a6e18), glowTmp = new THREE.Color();
+function sweepTexture() { // a soft diagonal band of light on a transparent background
+  const c = document.createElement('canvas');
+  c.width = c.height = 128;
+  const g = c.getContext('2d');
+  g.transform(1, 0, -0.45, 1, 28, 0);
+  const grad = g.createLinearGradient(40, 0, 88, 0);
+  grad.addColorStop(0, 'rgba(255,236,170,0)');
+  grad.addColorStop(0.5, 'rgba(255,244,210,0.95)');
+  grad.addColorStop(1, 'rgba(255,236,170,0)');
+  g.fillStyle = grad; g.fillRect(0, 0, 128, 128);
+  const t = new THREE.CanvasTexture(c);
+  t.colorSpace = THREE.SRGBColorSpace;
+  return t;
+}
+function refreshShimmer() {
+  for (const [id, s] of shimmer) {
+    if (!hasSeen(id)) continue;
+    s.plane.parent?.remove(s.plane);
+    s.plane.geometry.dispose(); s.plane.material.dispose(); s.tex.dispose();
+    shimmer.delete(id);
+    setGlow(id, unlocked.has(id) ? 0x3a2a08 : 0);
+  }
+  for (const id of unlocked.keys()) {
+    const node = doorNodes.get(id);
+    if (!node || hasSeen(id) || shimmer.has(id)) continue;
+    const bb = new THREE.Box3().setFromObject(node);
+    const size = bb.getSize(new THREE.Vector3());
+    const mid = node.worldToLocal(bb.getCenter(new THREE.Vector3()));
+    const front = node.worldToLocal(bb.max.clone()).z;
+    const tex = sweepTexture();
+    const plane = new THREE.Mesh(
+      new THREE.PlaneGeometry(size.x, size.y),
+      new THREE.MeshBasicMaterial({ map: tex, transparent: true, depthWrite: false, blending: THREE.AdditiveBlending }));
+    plane.position.set(mid.x, mid.y, front + 0.004);
+    node.add(plane);
+    shimmer.set(id, { plane, tex, ph: Math.random() * 3 });
+  }
+}
+function updateShimmer(now) {
+  const t = now / 1000;
+  for (const [id, s] of shimmer) {
+    const k = ((t + s.ph) % 3.6) / 3.6; // 0..1 each cycle: sweep over the first half, then rest
+    const sweep = Math.min(1, k / 0.5);
+    s.tex.offset.x = calmMotion ? -2 : 0.8 - 1.6 * sweep; // off the plane = invisible
+    if (hovered !== id) {
+      const pulse = calmMotion ? 0.6 : 0.5 + 0.5 * Math.sin(t * 2.4 + s.ph);
+      setGlow(id, glowTmp.lerpColors(GLOW_LO, GLOW_HI, pulse).getHex());
+    }
+  }
+}
+refreshShimmer();
 
 const wobbles = [];
 function wobble(id) { wobbles.push({ node: doorNodes.get(id), t0: performance.now() }); }
@@ -481,6 +538,7 @@ function frame(now) {
     flap.rotation.x = -Math.PI * ease(k); // swings out toward the viewer, then up
     if (k === 1) lid = null;
   }
+  if (mode === 'box') updateShimmer(now);
   currentRoom?.update();
   controls.update();
   renderer.render(activeScene, camera);
