@@ -34,7 +34,10 @@
   </div>
 </nav>
 <div id="toast" hidden></div>
-<button id="open-prompt">Tap to open ✦</button>
+<button id="btn-mute" data-nosound aria-label="Mute sound" aria-pressed="false" title="Sound on/off">
+  <svg viewBox="0 0 24 24" aria-hidden="true"><path d="M4 9v6h4l5 4V5L8 9z" fill="currentColor"/><path class="waves" d="M16 8.5a5 5 0 0 1 0 7M18.5 6a8.5 8.5 0 0 1 0 12" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round"/><path class="slash" d="M4 4l16 16" stroke="currentColor" stroke-width="2" stroke-linecap="round"/></svg>
+</button>
+<button id="open-prompt" data-nosound>Tap to open ✦</button>
 <div id="loading">
   <div class="ld-inner">
     <svg class="ld-star" viewBox="-30 -30 60 60" aria-hidden="true">

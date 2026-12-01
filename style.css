@@ -115,3 +115,11 @@ body.loading #scene,body.loading #hud,body.loading #open-prompt{opacity:0;pointe
 #found{padding:12px 14px 14px}
 .found-title{margin-bottom:8px}
 #found-list{gap:8px;margin-bottom:10px}
+#btn-mute{position:fixed;left:12px;bottom:12px;z-index:25;width:42px;height:42px;padding:0;border-radius:50%;display:grid;place-items:center;
+  background:rgba(10,14,36,.7);border-color:rgba(242,193,78,.45);color:#f2c14e}
+#btn-mute svg{width:22px;height:22px}
+#btn-mute .slash{display:none}
+#btn-mute[aria-pressed="true"]{color:rgba(232,230,223,.5);border-color:rgba(255,255,255,.25)}
+#btn-mute[aria-pressed="true"] .waves{display:none}
+#btn-mute[aria-pressed="true"] .slash{display:block}
+body.loading #btn-mute{opacity:0;pointer-events:none}

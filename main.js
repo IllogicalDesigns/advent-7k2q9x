@@ -3,6 +3,7 @@ import { OrbitControls } from 'three/addons/controls/OrbitControls.js';
 import { GLTFLoader } from 'three/addons/loaders/GLTFLoader.js';
 import { showDoor, hideDoor } from './door-view.js';
 import { buildRoom } from './room-view.js';
+import { initSounds, play, isMuted, setMuted } from './sounds.js';
 import { showBook, hideBook } from './book-view.js';
 import { showDecoder, hideDecoder } from './decoder-view.js';
 
@@ -14,6 +15,18 @@ if (location.search.includes('reset')) { try { localStorage.removeItem(SEEN_KEY)
 const seenSet = () => { try { return new Set(JSON.parse(localStorage.getItem(SEEN_KEY) || '[]')); } catch { return new Set(); } };
 const hasSeen = (id) => seenSet().has(id);
 const markSeen = (id) => { try { const s = seenSet(); s.add(id); localStorage.setItem(SEEN_KEY, JSON.stringify([...s])); } catch { /* ignore */ } };
+
+// ---------- sound ----------
+initSounds();
+const muteBtn = $('btn-mute');
+const syncMute = () => { muteBtn.setAttribute('aria-pressed', String(isMuted())); muteBtn.setAttribute('aria-label', isMuted() ? 'Unmute sound' : 'Mute sound'); };
+syncMute();
+muteBtn.addEventListener('click', () => { setMuted(!isMuted()); syncMute(); play('button_pressed'); });
+// every UI button gets the click sound unless it plays its own (data-nosound)
+document.addEventListener('click', (e) => {
+  const b = e.target.closest('button');
+  if (b && !b.dataset.nosound) play('button_pressed');
+});
 
 // ---------- loading progress (drives the bar on the loading screen) ----------
 let ldMax = 0.06;
@@ -172,6 +185,7 @@ if (!lidOpen) { camera.position.copy(closedView.pos); controls.target.copy(close
 function openLid() {
   if (lidOpen) return;
   lidOpen = true;
+  play('box_open');
   document.body.classList.remove('closed');
   lid = { t0: performance.now(), ms: 1700 };
   flyTo(home.pos, home.target, 1900);
@@ -234,7 +248,12 @@ function showFound(id) {
   const list = $('found-list');
   list.replaceChildren();
   let n = 0;
-  const add = (el) => { el.style.animationDelay = `${0.18 * n++}s`; list.appendChild(el); };
+  const add = (el) => {
+    const k = n++;
+    el.style.animationDelay = `${0.18 * k}s`;
+    list.appendChild(el);
+    setTimeout(() => play('item_pop', { rate: 1 + 0.06 * k }), 180 * k); // each card pops a little higher
+  };
   for (const it of meta.items || []) {
     const card = document.createElement('button');
     card.className = 'found-card';
@@ -308,8 +327,8 @@ canvas.addEventListener('pointerup', (ev) => {
   }
   const id = pick(ev);
   if (!id) return;
-  if (unlocked.has(id)) location.hash = `/door/${id}`;
-  else { toast('Nothing behind this door yet…'); wobble(id); }
+  if (unlocked.has(id)) { play('room_pressed'); location.hash = `/door/${id}`; }
+  else { play('button_pressed', { rate: 0.7, gain: 0.7 }); toast('Nothing behind this door yet…'); wobble(id); }
 });
 
 const wobbles = [];
