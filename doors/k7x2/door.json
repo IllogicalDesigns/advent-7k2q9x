@@ -29,16 +29,20 @@
     {
       "name": "Help book",
       "front": "help_front.jpg",
-      "back": "help_back.jpg"
+      "back": "help_back.jpg",
+      "category": "game"
     },
     {
       "name": "Story book",
       "front": "story_front.jpg",
-      "back": "story_back.jpg"
+      "back": "story_back.jpg",
+      "category": "game"
     }
   ],
   "story": {
     "id": "dec-01",
     "title": "1st of December"
-  }
+  },
+  "day": "December 1st",
+  "dayNum": 1
 }

@@ -21,14 +21,19 @@ Append to the `items` list (create it if missing). Items appear in the order lis
 
     { "name": "Strange item: coaster", "front": "coaster.jpg" }
 
-**Front and back** (e.g. a riddle card) taps to flip:
+**Front and back** (e.g. a riddle card) can be turned over in the enlarged view:
 
     { "name": "Riddle card A1", "front": "a1_front.jpg", "back": "a1_back.jpg" }
 
-The front is the side the player reads, the back is the card back (the red "Riddle Card" side). The caption adds "(tap to turn over)" automatically when `back` is set.
+The front is the side the player reads, the back is the card back (the red "Riddle Card" side). Tapping a tile enlarges it; with a `back` set, a "Turn over" button appears in the enlarged view.
+
+## Grouping
+Collected items are grouped under headers. Items sit under their door's `"day"` (set in `door.json`, e.g. `"day": "December 1st", "dayNum": 1`), days sorted by `dayNum`. Things the players have from the start and that are not behind a door (decoder, story book, help book) go in the first group, **Game materials**: give the item `"category": "game"`. Game materials are never dimmed and are left out of the "You found…" panel.
+
+    { "name": "Help book", "front": "help_front.jpg", "back": "help_back.jpg", "category": "game" }
 
 ## 3. Check
-Serve (`python3 -m http.server 8765`) and open `http://localhost:8765/#/inventory`. Confirm the tile shows, the caption is right, and a front/back item flips on tap.
+Serve (`python3 -m http.server 8765`) and open `http://localhost:8765/#/inventory`. Confirm the tile shows under the right header, and that a front/back item enlarges and turns over.
 
 Notes:
 - The "Decoder table" tile is built in and always first. Don't add it to a door.

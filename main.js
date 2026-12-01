@@ -186,6 +186,7 @@ function openLid() {
   if (lidOpen) return;
   lidOpen = true;
   play('box_open');
+  setTimeout(maybeWelcome, 2600); // once the lid is up and the camera has settled
   document.body.classList.remove('closed');
   lid = { t0: performance.now(), ms: 1700 };
   flyTo(home.pos, home.target, 1900);
@@ -241,6 +242,15 @@ async function enterRoom(id) {
   }
 }
 
+// ---------- first-time welcome: point the players at the Introduction ----------
+function maybeWelcome() {
+  if (hasSeen('_intro')) return;
+  markSeen('_intro');
+  $('welcome').hidden = false;
+}
+$('welcome-go').addEventListener('click', () => { $('welcome').hidden = true; location.hash = '/book/story/intro'; });
+$('welcome-later').addEventListener('click', () => { $('welcome').hidden = true; });
+
 // ---------- "You found…" panel ----------
 function showFound(id) {
   const meta = unlocked.get(id);
@@ -255,7 +265,7 @@ function showFound(id) {
     list.appendChild(el);
     setTimeout(() => play('item_pop', { rate: 1 + 0.06 * k }), 180 * k); // each card pops a little higher
   };
-  for (const it of meta.items || []) {
+  for (const it of (meta.items || []).filter((x) => x.category !== 'game')) { // not the books: you already have those
     const card = document.createElement('button');
     card.className = 'found-card';
     card.append(
@@ -457,33 +467,53 @@ document.querySelectorAll('[data-book]').forEach((b) => b.addEventListener('clic
 $('btn-decoder').addEventListener('click', () => { location.hash = '/decoder'; });
 $('btn-inv').addEventListener('click', () => { location.hash = '/inventory'; });
 
+function decoderCard() {
+  const li = document.createElement('li');
+  li.className = 'inv-card';
+  const pic = document.createElement('div');
+  pic.className = 'flip';
+  pic.appendChild(Object.assign(document.createElement('img'), { src: 'assets/decoder/board_front.jpg', alt: 'Decoder table', className: 'f' }));
+  pic.addEventListener('click', () => { location.hash = '/decoder'; });
+  li.append(pic, Object.assign(document.createElement('span'), { textContent: 'Decoder table (tap to open)' }));
+  return li;
+}
+
+// Collected items are grouped: "Game materials" first (things you start with, not tied to a day),
+// then one section per day (from each door's "day" / "dayNum"). An item with "category": "game"
+// goes in the first group; everything else goes under its door's day.
 function buildInventory() {
-  const ul = $('inv-list');
-  ul.replaceChildren();
-  const dec = document.createElement('li');
-  dec.className = 'inv-card';
-  const decPic = document.createElement('div');
-  decPic.className = 'flip';
-  decPic.appendChild(Object.assign(document.createElement('img'), { src: 'assets/decoder/board_front.jpg', alt: 'Decoder table', className: 'f' }));
-  decPic.addEventListener('click', () => { location.hash = '/decoder'; });
-  dec.append(decPic, Object.assign(document.createElement('span'), { textContent: 'Decoder table (tap to open)' }));
-  ul.appendChild(dec);
-  const waiting = [...unlocked.keys()].some((id) => !hasSeen(id) && (unlocked.get(id).items || []).length);
-  $('inv-note').hidden = !waiting;
+  const root = $('inv-list');
+  root.replaceChildren();
+  const game = { title: 'Game materials', order: -1, cards: [decoderCard()] };
+  const days = new Map();
+  const dayGroup = (meta) => {
+    const key = meta.day || 'Other';
+    if (!days.has(key)) days.set(key, { title: key, order: meta.dayNum ?? 999, cards: [] });
+    return days.get(key);
+  };
   for (const [id, meta] of unlocked) {
-    for (const it of meta.items || []) ul.appendChild(itemCard(id, it));
+    for (const it of meta.items || []) (it.category === 'game' ? game : dayGroup(meta)).cards.push(itemCard(id, it));
     if (meta.item) {
       const li = document.createElement('li');
       li.appendChild(Object.assign(document.createElement('a'), { href: `#/door/${id}`, textContent: meta.item.name || meta.title || 'Item' }));
-      ul.appendChild(li);
+      dayGroup(meta).cards.push(li);
     }
+  }
+  const waiting = [...unlocked].some(([id, meta]) => !hasSeen(id) && (meta.items || []).some((it) => it.category !== 'game'));
+  $('inv-note').hidden = !waiting;
+  for (const g of [game, ...[...days.values()].sort((x, y) => x.order - y.order)]) {
+    const head = Object.assign(document.createElement('h3'), { className: 'inv-head', textContent: g.title });
+    const grid = Object.assign(document.createElement('ul'), { className: 'inv-grid' });
+    grid.append(...g.cards);
+    root.append(head, grid);
   }
 }
 
 // a collected item tile: click to zoom in
 function itemCard(id, it) {
   const li = document.createElement('li');
-  li.className = 'inv-card' + (hasSeen(id) ? '' : ' dim'); // dimmed until its door has been opened
+  // dimmed until its door has been opened (game materials are never behind a door)
+  li.className = 'inv-card' + (it.category === 'game' || hasSeen(id) ? '' : ' dim');
   const pic = document.createElement('div');
   pic.className = 'flip';
   pic.style.cursor = 'zoom-in';
@@ -548,6 +578,7 @@ $('ld-fill').style.width = '100%';
 await new Promise((r) => setTimeout(r, Math.max(350, 1600 - performance.now()))); // let the loading screen be seen
 $('loading').classList.add('done');
 document.body.classList.remove('loading');
+if (lidOpen && !location.hash.slice(1)) setTimeout(maybeWelcome, 800); // reduced-motion visitors skip the lid, so welcome them here
 setTimeout(() => $('loading').remove(), 1000);
 route();
 

@@ -51,6 +51,17 @@
   </div>
 </div>
 
+<div id="welcome" hidden>
+  <div class="welcome-card" role="dialog" aria-labelledby="welcome-title">
+    <div class="found-title" id="welcome-title">Your adventure begins</div>
+    <p>Before you open any doors, read the <b>Introduction</b> in the Story book. It sets the scene and tells you when to open the first door.</p>
+    <div class="welcome-btns">
+      <button id="welcome-go">Read the introduction</button>
+      <button id="welcome-later">Later</button>
+    </div>
+  </div>
+</div>
+
 <section id="found" hidden>
   <div class="found-title">You found…</div>
   <div id="found-list"></div>
@@ -70,7 +81,7 @@
   <button class="close" data-close>✕</button>
   <h2>Collected items</h2>
   <p id="inv-note" hidden>Dimmed items are waiting behind a door you haven't opened yet. You can still look at them.</p>
-  <ul id="inv-list"></ul>
+  <div id="inv-list"></div>
 </section>
 
 <section id="book-page" class="panel" hidden>
