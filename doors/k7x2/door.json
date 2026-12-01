@@ -1,0 +1,40 @@
+{
+  "title": "Door 1",
+  "text": [
+    "This is placeholder content for the first door.",
+    "Replace this text with the clue, story or puzzle for the day."
+  ],
+  "images": [],
+  "model": null,
+  "interact": false,
+  "items": [
+    {
+      "name": "Riddle card A1",
+      "front": "a1_front.jpg",
+      "back": "a1_back.jpg"
+    },
+    {
+      "name": "Riddle card A2",
+      "front": "a2_front.jpg",
+      "back": "a2_back.jpg"
+    },
+    {
+      "name": "Strange item: coaster",
+      "front": "coaster.jpg"
+    },
+    {
+      "name": "Page of ships",
+      "front": "ships.jpg"
+    },
+    {
+      "name": "Help book",
+      "front": "help_front.jpg",
+      "back": "help_back.jpg"
+    },
+    {
+      "name": "Story book",
+      "front": "story_front.jpg",
+      "back": "story_back.jpg"
+    }
+  ]
+}

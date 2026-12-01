@@ -1,0 +1,67 @@
+{
+ "front": {
+  "board": "assets/decoder/board_front.jpg",
+  "size": [
+   1995,
+   1004
+  ],
+  "windowW": 148,
+  "windowH": 166,
+  "windowX": 991,
+  "slots": [
+   769,
+   1212
+  ],
+  "rows": {
+   "red": 268,
+   "blue": 498,
+   "yellow": 728
+  }
+ },
+ "back": {
+  "board": "assets/decoder/board_back.jpg",
+  "size": [
+   2015,
+   1032
+  ],
+  "windowW": 146,
+  "windowH": 168,
+  "windowX": 1000,
+  "slots": [
+   779,
+   1222
+  ],
+  "rows": {
+   "yellow": 289,
+   "blue": 525,
+   "red": 760
+  }
+ },
+ "mirrorBack": true,
+ "strips": {
+  "red": {
+   "front": "assets/decoder/red_front.jpg",
+   "back": "assets/decoder/red_back.jpg",
+   "f0": 349,
+   "fp": 133.3,
+   "b0": 295,
+   "bp": 132.6
+  },
+  "blue": {
+   "front": "assets/decoder/blue_front.jpg",
+   "back": "assets/decoder/blue_back.jpg",
+   "f0": 339,
+   "fp": 136.0,
+   "b0": 319,
+   "bp": 136.6
+  },
+  "yellow": {
+   "front": "assets/decoder/yellow_front.jpg",
+   "back": "assets/decoder/yellow_back.jpg",
+   "f0": 323,
+   "fp": 138.3,
+   "b0": 343,
+   "bp": 140.9
+  }
+ }
+}

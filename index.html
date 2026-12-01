@@ -1,0 +1,90 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>The Advent Box</title>
+<link rel="stylesheet" href="style.css">
+<script type="importmap">
+{ "imports": {
+  "three": "./vendor/three/build/three.module.js",
+  "three/addons/": "./vendor/three/addons/"
+} }
+</script>
+</head>
+<body>
+<div id="glow"></div>
+<canvas id="stars"></canvas>
+<canvas id="scene"></canvas>
+
+<nav id="hud">
+  <div id="left">
+    <div id="hint">
+      <span class="touch">Pinch to zoom<br>Swipe to orbit<br>Tap to interact</span>
+      <span class="mouse">Scroll to zoom<br>Drag to orbit<br>Click to interact</span>
+    </div>
+    <button id="btn-out" hidden>⤺ Zoom out</button>
+  </div>
+  <div id="side">
+    <button data-book="help">Instructions</button>
+    <button data-book="story">Story book</button>
+    <button id="btn-inv">Collected items</button>
+    <button id="btn-decoder">Decoder card</button>
+  </div>
+</nav>
+<div id="toast" hidden></div>
+<button id="open-prompt">Tap to open ✦</button>
+<div id="loading">Loading the box…</div>
+
+<section id="door-page" class="panel" hidden>
+  <button class="close" data-close>✕</button>
+  <h2 id="door-title"></h2>
+  <div id="door-viewer" hidden></div>
+  <div id="door-body"></div>
+  <div id="door-images"></div>
+  <div id="door-extra"></div>
+</section>
+
+<section id="inv-page" class="panel" hidden>
+  <button class="close" data-close>✕</button>
+  <h2>Collected items</h2>
+  <ul id="inv-list"></ul>
+</section>
+
+<section id="book-page" class="panel" hidden>
+  <button class="close" data-close>✕</button>
+  <h2 id="book-title"></h2>
+  <div id="book-tabs"></div>
+  <div id="book-content"></div>
+  <div id="book-nav">
+    <button id="book-prev">← Prev</button>
+    <span id="book-count"></span>
+    <button id="book-next">Next →</button>
+  </div>
+</section>
+
+<section id="decoder-page" class="panel" hidden>
+  <button class="close" data-close>✕</button>
+  <h2>Decoder table</h2>
+  <div id="dec-scene"><div id="dec-board">
+    <canvas class="dec-face front" id="dec-front" width="1995" height="1004"></canvas>
+    <canvas class="dec-face back" id="dec-back" width="1995" height="1004"></canvas>
+  </div></div>
+  <div id="dec-controls">
+    <label>Code <input id="dec-code" inputmode="numeric" maxlength="3" placeholder="000" autocomplete="off"></label>
+    <button id="dec-flip">Turn over ⟳</button>
+  </div>
+  <p id="dec-hint">Drag a strip, or type the three digits (red, blue, yellow). Turn the board over to read the symbols.</p>
+</section>
+
+<div id="zoom" hidden>
+  <button class="close" id="zoom-close">✕</button>
+  <img id="zoom-img" alt="">
+  <div id="zoom-cap"></div>
+  <button id="zoom-flip" hidden>Turn over ⟳</button>
+</div>
+
+<script type="module" src="starfield.js"></script>
+<script type="module" src="main.js"></script>
+</body>
+</html>

@@ -1,0 +1,454 @@
+import * as THREE from 'three';
+import { OrbitControls } from 'three/addons/controls/OrbitControls.js';
+import { GLTFLoader } from 'three/addons/loaders/GLTFLoader.js';
+import { showDoor, hideDoor } from './door-view.js';
+import { buildRoom } from './room-view.js';
+import { showBook, hideBook } from './book-view.js';
+import { showDecoder, hideDecoder } from './decoder-view.js';
+
+const $ = (id) => document.getElementById(id);
+
+// ---------- state ----------
+const doorDefs = await (await fetch('data/doors.json')).json();
+const unlocked = new Map(); // id -> door.json contents (only for doors you've published)
+await Promise.all(doorDefs.map(async (d) => {
+  try {
+    const r = await fetch(`doors/${d.id}/door.json`, { cache: 'no-store' });
+    if (r.ok) unlocked.set(d.id, await r.json());
+  } catch { /* not published yet */ }
+}));
+
+// ---------- renderer / scene ----------
+const canvas = $('scene');
+const renderer = new THREE.WebGLRenderer({ canvas, antialias: true, alpha: true });
+renderer.setPixelRatio(Math.min(devicePixelRatio, 2));
+const scene = new THREE.Scene();
+scene.background = null; // transparent: the starfield shows through
+const camera = new THREE.PerspectiveCamera(40, 1, 0.05, 200);
+scene.add(new THREE.HemisphereLight(0xffffff, 0x222233, 1.2));
+const key = new THREE.DirectionalLight(0xfff0d0, 2.4);
+key.position.set(4, 8, 8);
+scene.add(key);
+
+const controls = new OrbitControls(camera, canvas);
+controls.enableDamping = true;
+controls.enablePan = false;
+
+function resize() {
+  renderer.setSize(innerWidth, innerHeight, false);
+  camera.aspect = innerWidth / innerHeight;
+  camera.updateProjectionMatrix();
+}
+addEventListener('resize', resize);
+resize();
+
+// ---------- the box: models/box.glb if present, else a placeholder ----------
+const boxRoot = new THREE.Group();
+scene.add(boxRoot);
+const doorNodes = new Map(); // id -> Object3D
+const doorCell = new Map(); // id -> patch of the calendar-face photo
+let boxDepth = null; // body depth, so the flap's rim can match it
+
+// the door face photo; it is applied to the box front and, cut up per door, to each door
+const faceTex = await new Promise((res) => new THREE.TextureLoader().load('models/box_front.jpg', (t) => {
+  t.colorSpace = THREE.SRGBColorSpace; t.anisotropy = 8; res(t);
+}, undefined, () => res(null)));
+
+const rearTex = await new Promise((res) => new THREE.TextureLoader().load('models/box_rear.jpg', (t) => {
+  t.colorSpace = THREE.SRGBColorSpace; t.anisotropy = 8; res(t);
+}, undefined, () => res(null)));
+
+try {
+  const gltf = await new GLTFLoader().loadAsync('models/box.glb');
+  boxRoot.add(gltf.scene);
+  for (const d of doorDefs) {
+    const n = gltf.scene.getObjectByName(d.node);
+    if (n) doorNodes.set(d.id, n);
+    else console.warn('No node named', d.node, 'in box.glb');
+  }
+} catch {
+  console.info('models/box.glb not found, using placeholder box');
+  buildPlaceholder();
+}
+
+const cloneMat = (m) => (Array.isArray(m) ? m.map((x) => x.clone()) : m.clone());
+for (const [id, node] of doorNodes) {
+  node.userData.doorId = id;
+  node.traverse((o) => {
+    if (o.isMesh) {
+      o.material = cloneMat(o.material); // so highlights don't leak between doors
+      o.userData.doorId = id;
+    }
+  });
+}
+
+function buildPlaceholder() {
+  // Layout of models/box_front.jpg (1803 x 1134 px): 6 x 4 doors
+  const IMG = { w: 1803, h: 1134, x0: 80, y0: 85, cw: 285, ch: 198, rowPitch: 257 };
+  const H = 4.6, W = H * IMG.w / IMG.h, D = 1.2;
+  boxDepth = D;
+  const brown = new THREE.MeshStandardMaterial({ color: 0x2a1c14, roughness: 0.8 });
+  const rear = new THREE.MeshStandardMaterial(rearTex ? { map: rearTex } : { color: 0x111111 });
+  const face = new THREE.MeshStandardMaterial(faceTex ? { map: faceTex } : { color: 0x1b1f45 });
+  const body = new THREE.Mesh(new THREE.BoxGeometry(W, H, D), [brown, brown, brown, brown, face, rear]);
+  boxRoot.add(body);
+
+  // door 1 is far right, third row from the top; the others fill the remaining slots (placeholder order)
+  const slots = [];
+  for (let r = 0; r < 4; r++) for (let c = 0; c < 6; c++) slots.push([c, r]);
+  const [door1] = slots.splice(slots.findIndex(([c, r]) => c === 5 && r === 2), 1);
+  slots.unshift(door1);
+
+  const dw = IMG.cw / IMG.w * W, dh = IMG.ch / IMG.h * H, dd = 0.08;
+  doorDefs.forEach((d, i) => {
+    const [c, r] = slots[i];
+    const px0 = IMG.x0 + c * IMG.cw, py0 = IMG.y0 + r * IMG.rowPitch;
+    const geo = new THREE.BoxGeometry(dw, dh, dd);
+    // map the door's front face onto its own patch of the photo
+    const uv = geo.attributes.uv, u0 = px0 / IMG.w, u1 = (px0 + IMG.cw) / IMG.w;
+    const v1 = 1 - py0 / IMG.h, v0 = 1 - (py0 + IMG.ch) / IMG.h;
+    [[u0, v1], [u1, v1], [u0, v0], [u1, v0]].forEach(([u, v], k) => uv.setXY(16 + k, u, v)); // +z face
+    const front = new THREE.MeshStandardMaterial(faceTex ? { map: faceTex, emissive: 0x000000 } : { color: 0x3a3f70, emissive: 0x000000 });
+    const side = new THREE.MeshStandardMaterial({ color: 0x120d0a, emissive: 0x000000 });
+    const mesh = new THREE.Mesh(geo, [side, side, side, side, front, side]);
+    mesh.position.set((px0 + IMG.cw / 2) / IMG.w * W - W / 2, H / 2 - (py0 + IMG.ch / 2) / IMG.h * H, D / 2 + dd / 2);
+    mesh.name = d.node;
+    doorCell.set(d.id, { px0, py0, cw: IMG.cw, ch: IMG.ch, w: IMG.w, h: IMG.h });
+    boxRoot.add(mesh);
+    doorNodes.set(d.id, mesh);
+  });
+}
+
+// ---------- highlight helpers ----------
+function setGlow(id, color) {
+  doorNodes.get(id)?.traverse((o) => { if (o.isMesh) for (const mt of [].concat(o.material)) mt.emissive?.setHex(color); });
+}
+const refreshGlow = () => { for (const id of doorNodes.keys()) setGlow(id, unlocked.has(id) ? 0x3a2a08 : 0); };
+refreshGlow();
+
+// ---------- camera framing + tweening ----------
+const boxBB = new THREE.Box3().setFromObject(boxRoot);
+const boxCenter = boxBB.getCenter(new THREE.Vector3());
+
+// ---------- the flap: hinged at the top, folded open so it lies in the box's plane above it ----------
+// Textures (all optional, put them in models/): flap_inner.jpg (art you see when open),
+// flap_outer.jpg (back of the lid), flap_wall.jpg (the three rim sides).
+const flap = buildFlap(boxBB);
+scene.add(flap);
+const allBB = boxBB.clone().union(new THREE.Box3().setFromObject(flap));
+const allCenter = allBB.getCenter(new THREE.Vector3());
+const boxR = allBB.getSize(new THREE.Vector3()).length() / 2;
+const allSize = allBB.getSize(new THREE.Vector3());
+const tanV = Math.tan(THREE.MathUtils.degToRad(camera.fov / 2));
+const fitDist = Math.max(allSize.y / 2 / tanV, allSize.x / 2 / (tanV * camera.aspect)) * 1.2 + allSize.z / 2;
+const home = { pos: new THREE.Vector3(0, allSize.y * 0.05, fitDist).add(allCenter), target: allCenter.clone() };
+camera.position.copy(home.pos);
+controls.target.copy(home.target);
+
+// ---------- intro: the lid starts shut; tap to open ----------
+const boxSize = boxBB.getSize(new THREE.Vector3());
+const closedFit = Math.max(boxSize.y / 2 / tanV, boxSize.x / 2 / (tanV * camera.aspect)) * 1.25 + boxSize.z / 2;
+const closedView = { pos: new THREE.Vector3(0, boxSize.y * 0.03, closedFit).add(boxCenter), target: boxCenter.clone() };
+// skip the intro for direct links (a door, a book...) and for people who prefer reduced motion
+let lidOpen = !!location.hash.slice(1) || matchMedia('(prefers-reduced-motion: reduce)').matches;
+let lid = null;
+flap.rotation.x = lidOpen ? -Math.PI : 0; // 0 = shut over the doors, PI = fully open
+document.body.classList.toggle('closed', !lidOpen);
+if (!lidOpen) { camera.position.copy(closedView.pos); controls.target.copy(closedView.target); }
+function openLid() {
+  if (lidOpen) return;
+  lidOpen = true;
+  document.body.classList.remove('closed');
+  lid = { t0: performance.now(), ms: 1700 };
+  flyTo(home.pos, home.target, 1900);
+}
+$('open-prompt').addEventListener('click', openLid);
+controls.minDistance = boxR * 0.4;
+controls.maxDistance = boxR * 5;
+
+let tw = null;
+function flyTo(pos, target, ms = 900) {
+  return new Promise((res) => {
+    tw = { p0: camera.position.clone(), t0: controls.target.clone(), p1: pos, t1: target, start: performance.now(), ms, res };
+  });
+}
+const ease = (t) => t * t * (3 - 2 * t);
+
+function doorView(id) {
+  const bb = new THREE.Box3().setFromObject(doorNodes.get(id));
+  const c = bb.getCenter(new THREE.Vector3());
+  const size = bb.getSize(new THREE.Vector3()).length();
+  const dir = c.clone().sub(boxCenter).normalize();
+  return { pos: c.clone().addScaledVector(dir, size * 1.8), target: c };
+}
+
+// ---------- door rooms: an isolated 3D view of one door ----------
+let mode = 'box', activeScene = scene, currentRoom = null, currentRoomId = null, boxView = null;
+const roomScene = new THREE.Scene();
+roomScene.background = null;
+const rooms = new Map();
+
+function doorFront(id) {
+  const c = doorCell.get(id);
+  if (!c || !faceTex) return null;
+  const t = faceTex.clone(); t.needsUpdate = true;
+  t.repeat.set(c.cw / c.w, c.ch / c.h);
+  t.offset.set(c.px0 / c.w, 1 - (c.py0 + c.ch) / c.h);
+  return t;
+}
+async function enterRoom(id) {
+  let room = rooms.get(id);
+  if (!room) { room = await buildRoom(id, unlocked.get(id), doorFront(id)); rooms.set(id, room); }
+  roomScene.clear(); roomScene.add(room.group);
+  boxView = { pos: camera.position.clone(), target: controls.target.clone() };
+  currentRoom = room; currentRoomId = id; mode = 'room'; activeScene = roomScene;
+  tw = null;
+  controls.enablePan = true; controls.minDistance = 0.5; controls.maxDistance = 8;
+  camera.position.set(0.45, 0.1, 3.9); controls.target.set(0.45, 0, 0); controls.update();
+}
+function exitRoom() {
+  if (mode !== 'room') return;
+  mode = 'box'; activeScene = scene; currentRoom = null; currentRoomId = null;
+  controls.enablePan = false; controls.minDistance = boxR * 0.4; controls.maxDistance = boxR * 5;
+  camera.position.copy(boxView.pos); controls.target.copy(boxView.target);
+}
+
+// ---------- picking ----------
+const ray = new THREE.Raycaster();
+const ndc = new THREE.Vector2();
+function pick(ev) {
+  if (!lidOpen) return null;
+  ndc.set((ev.clientX / innerWidth) * 2 - 1, -(ev.clientY / innerHeight) * 2 + 1);
+  ray.setFromCamera(ndc, camera);
+  const hit = ray.intersectObject(boxRoot, true).find((h) => h.object.userData.doorId);
+  return hit?.object.userData.doorId ?? null;
+}
+
+let hovered = null;
+canvas.addEventListener('pointermove', (ev) => {
+  if (!lidOpen) { canvas.style.cursor = 'pointer'; return; }
+  if (mode === 'room') {
+    ndc.set((ev.clientX / innerWidth) * 2 - 1, -(ev.clientY / innerHeight) * 2 + 1);
+    ray.setFromCamera(ndc, camera);
+    canvas.style.cursor = ray.intersectObjects(currentRoom.flapMeshes).length ? 'pointer' : 'grab';
+    return;
+  }
+  const id = ev.pointerType === 'mouse' ? pick(ev) : null;
+  if (id === hovered) return;
+  if (hovered) setGlow(hovered, unlocked.has(hovered) ? 0x3a2a08 : 0);
+  hovered = id;
+  if (id) setGlow(id, unlocked.has(id) ? 0x8a6414 : 0x15151f);
+  canvas.style.cursor = id ? 'pointer' : 'grab';
+});
+
+let down = null;
+canvas.addEventListener('pointerdown', (ev) => { down = { x: ev.clientX, y: ev.clientY }; });
+canvas.addEventListener('pointerup', (ev) => {
+  if (!down || Math.hypot(ev.clientX - down.x, ev.clientY - down.y) > 6) return; // was a drag
+  if (!lidOpen) { openLid(); return; }
+  if (mode === 'room') {
+    ndc.set((ev.clientX / innerWidth) * 2 - 1, -(ev.clientY / innerHeight) * 2 + 1);
+    ray.setFromCamera(ndc, camera);
+    if (ray.intersectObjects(currentRoom.flapMeshes).length) currentRoom.toggle();
+    return;
+  }
+  const id = pick(ev);
+  if (!id) return;
+  if (unlocked.has(id)) location.hash = `/door/${id}`;
+  else { toast('Nothing behind this door yet…'); wobble(id); }
+});
+
+const wobbles = [];
+function wobble(id) { wobbles.push({ node: doorNodes.get(id), t0: performance.now() }); }
+
+let toastTimer;
+function toast(msg) {
+  const t = $('toast');
+  t.textContent = msg; t.hidden = false;
+  clearTimeout(toastTimer);
+  toastTimer = setTimeout(() => (t.hidden = true), 1800);
+}
+
+// ---------- routing: #/  #/door/<id>  #/inventory ----------
+let focused = null;
+let routeToken = 0;
+async function route() {
+  const token = ++routeToken;
+  const h = location.hash.slice(1);
+  const m = h.match(/^\/door\/(\w+)(\/info)?$/);
+  $('inv-page').hidden = true;
+  hideBook();
+  hideDecoder();
+  const bk = h.match(/^\/book\/(\w+)$/);
+
+  if (m && unlocked.has(m[1]) && doorNodes.has(m[1])) {
+    const id = m[1];
+    focused = id;
+    $('btn-out').hidden = false;
+    if (mode !== 'room' || currentRoomId !== id) {
+      hideDoor();
+      exitRoom();
+      const v = doorView(id);
+      await flyTo(v.pos, v.target);
+      if (token !== routeToken) return;
+      await enterRoom(id);
+      if (token !== routeToken) return;
+    }
+    if (m[2]) await showDoor(id, unlocked.get(id)); else hideDoor();
+  } else if (h === '/decoder') {
+    hideDoor();
+    showDecoder();
+  } else if (bk) {
+    hideDoor();
+    showBook(bk[1]);
+  } else if (h === '/inventory') {
+    hideDoor();
+    buildInventory();
+    $('inv-page').hidden = false;
+  } else {
+    hideDoor();
+    if (focused) {
+      focused = null;
+      exitRoom();
+      $('btn-out').hidden = true;
+      flyTo(home.pos, home.target);
+    }
+  }
+}
+addEventListener('hashchange', route);
+document.querySelectorAll('[data-close]').forEach((b) => b.addEventListener('click', () => {
+  const info = location.hash.match(/^#\/door\/(\w+)\/info$/); // closing the notes returns to the room
+  location.hash = info ? `/door/${info[1]}` : '';
+}));
+$('btn-out').addEventListener('click', () => { location.hash = ''; });
+document.querySelectorAll('[data-book]').forEach((b) => b.addEventListener('click', () => { location.hash = `/book/${b.dataset.book}`; }));
+$('btn-decoder').addEventListener('click', () => { location.hash = '/decoder'; });
+$('btn-inv').addEventListener('click', () => { location.hash = '/inventory'; });
+
+function buildInventory() {
+  const ul = $('inv-list');
+  ul.replaceChildren();
+  const dec = document.createElement('li');
+  dec.className = 'inv-card';
+  const decPic = document.createElement('div');
+  decPic.className = 'flip';
+  decPic.appendChild(Object.assign(document.createElement('img'), { src: 'assets/decoder/board_front.jpg', alt: 'Decoder table', className: 'f' }));
+  decPic.addEventListener('click', () => { location.hash = '/decoder'; });
+  dec.append(decPic, Object.assign(document.createElement('span'), { textContent: 'Decoder table (tap to open)' }));
+  ul.appendChild(dec);
+  for (const [id, meta] of unlocked) {
+    for (const it of meta.items || []) ul.appendChild(itemCard(id, it));
+    if (meta.item) {
+      const li = document.createElement('li');
+      li.appendChild(Object.assign(document.createElement('a'), { href: `#/door/${id}`, textContent: meta.item.name || meta.title || 'Item' }));
+      ul.appendChild(li);
+    }
+  }
+}
+
+// a collected item tile: click to zoom in
+function itemCard(id, it) {
+  const li = document.createElement('li');
+  li.className = 'inv-card';
+  const pic = document.createElement('div');
+  pic.className = 'flip';
+  pic.style.cursor = 'zoom-in';
+  pic.appendChild(Object.assign(document.createElement('img'), { src: `doors/${id}/${it.front}`, alt: it.name, className: 'f' }));
+  pic.addEventListener('click', () => openZoom(id, it));
+  li.append(pic, Object.assign(document.createElement('span'), { textContent: `${it.name} (tap to enlarge)` }));
+  return li;
+}
+
+// zoomed view of one item; cards with a back can be turned over
+let zoomState = null;
+function openZoom(id, it) {
+  zoomState = { src: [`doors/${id}/${it.front}`, it.back ? `doors/${id}/${it.back}` : null], side: 0 };
+  $('zoom-img').src = zoomState.src[0];
+  $('zoom-img').alt = it.name;
+  $('zoom-cap').textContent = it.name;
+  $('zoom-flip').hidden = !it.back;
+  $('zoom').hidden = false;
+}
+function closeZoom() { $('zoom').hidden = true; zoomState = null; }
+function flipZoom() {
+  if (!zoomState || !zoomState.src[1]) return;
+  const img = $('zoom-img');
+  img.classList.add('turning');
+  setTimeout(() => {
+    zoomState.side ^= 1;
+    img.src = zoomState.src[zoomState.side];
+    img.classList.remove('turning');
+  }, 180);
+}
+$('zoom-close').addEventListener('click', closeZoom);
+$('zoom-flip').addEventListener('click', flipZoom);
+$('zoom-img').addEventListener('click', flipZoom);
+$('zoom').addEventListener('click', (e) => { if (e.target.id === 'zoom') closeZoom(); });
+addEventListener('keydown', (e) => { if (e.key === 'Escape' && zoomState) closeZoom(); });
+
+// ---------- main loop ----------
+function frame(now) {
+  requestAnimationFrame(frame);
+  if (tw) {
+    const k = Math.min((now - tw.start) / tw.ms, 1), e = ease(k);
+    camera.position.lerpVectors(tw.p0, tw.p1, e);
+    controls.target.lerpVectors(tw.t0, tw.t1, e);
+    if (k === 1) { tw.res(); tw = null; }
+  }
+  for (let i = wobbles.length - 1; i >= 0; i--) {
+    const w = wobbles[i], t = (now - w.t0) / 400;
+    if (t >= 1) { w.node.rotation.z = 0; wobbles.splice(i, 1); } else w.node.rotation.z = Math.sin(t * 25) * 0.05 * (1 - t);
+  }
+  if (lid) {
+    const k = Math.min((now - lid.t0) / lid.ms, 1);
+    flap.rotation.x = -Math.PI * ease(k); // swings out toward the viewer, then up
+    if (k === 1) lid = null;
+  }
+  currentRoom?.update();
+  controls.update();
+  renderer.render(activeScene, camera);
+}
+requestAnimationFrame(frame);
+$('loading').classList.add('done');
+route();
+
+function buildFlap(bb) {
+  const size = bb.getSize(new THREE.Vector3());
+  const W = size.x, H = size.y, T = 0.05, D = boxDepth ?? size.z; // panel width/height/thickness; rim stands as tall as the box is deep
+  const loader = new THREE.TextureLoader();
+  const mat = (file, color, rot = 0) => {
+    const m = new THREE.MeshStandardMaterial({ color, roughness: 0.85 });
+    loader.load(`models/${file}`, (t) => {
+      t.colorSpace = THREE.SRGBColorSpace;
+      t.anisotropy = 8;
+      if (rot) { t.center.set(0.5, 0.5); t.rotation = rot; }
+      m.map = t; m.color.set(0xffffff); m.needsUpdate = true;
+    }, undefined, () => {});
+    return m;
+  };
+  const inner = mat('flap_inner.jpg', 0x1b1f45, Math.PI); // turned so it reads upright once the lid is open
+  const outer = mat('flap_outer.jpg', 0x2a1a10);
+  const wall = mat('flap_wall.jpg', 0x14122a);
+  const edge = new THREE.MeshStandardMaterial({ color: 0x14122a });
+
+  // Built as a closed lid hanging from the hinge (inner face toward the box, rim toward the box);
+  // then rotated 180° about the hinge so it lies open above the box, inner face toward the viewer.
+  const lid = new THREE.Group();
+  const panel = new THREE.Mesh(new THREE.BoxGeometry(W, H, T), [edge, edge, edge, edge, outer, inner]); // +z outer, -z inner
+  panel.position.set(0, -H / 2, T / 2);
+  lid.add(panel);
+  const mk = (w, h, d, x, y) => {
+    const s = new THREE.Mesh(new THREE.BoxGeometry(w, h, d), wall);
+    s.position.set(x, y, -D / 2);
+    lid.add(s);
+  };
+  mk(T, H, D, -W / 2 + T / 2, -H / 2); // left
+  mk(T, H, D, W / 2 - T / 2, -H / 2);  // right
+  mk(W, T, D, 0, -H + T / 2);          // far (top, once open)
+
+  const hinge = new THREE.Group();
+  hinge.position.set(bb.getCenter(new THREE.Vector3()).x, bb.max.y, bb.max.z);
+  hinge.add(lid);
+  hinge.rotation.x = Math.PI;
+  return hinge;
+}
