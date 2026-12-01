@@ -20,11 +20,13 @@
     },
     {
       "name": "Strange item: coaster",
-      "front": "coaster.jpg"
+      "front": "coaster.jpg",
+      "tableSize": 0.55
     },
     {
       "name": "Page of ships",
-      "front": "ships.jpg"
+      "front": "ships.jpg",
+      "tableSize": 1.8
     },
     {
       "name": "Help book",

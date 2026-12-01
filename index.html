@@ -31,6 +31,7 @@
     <button data-book="story">Story book</button>
     <button id="btn-inv">Collected items</button>
     <button id="btn-decoder">Decoder card</button>
+    <button id="btn-table">Table</button>
   </div>
 </nav>
 <div id="toast" hidden></div>
@@ -108,6 +109,25 @@
     <button id="dec-flip">Turn over ⟳</button>
   </div>
   <p id="dec-hint">Drag a strip, or type the three digits (red, blue, yellow). Turn the board over to read the symbols.</p>
+</section>
+
+<section id="table-page" class="panel" hidden>
+  <button class="close" data-close>✕</button>
+  <h2>Table</h2>
+  <div id="tbl-surface"></div>
+  <div id="tbl-bar">
+    <div id="tbl-name"></div>
+    <div id="tbl-tools" class="off">
+      <button id="tbl-left" aria-label="Rotate left">⟲</button>
+      <button id="tbl-right" aria-label="Rotate right">⟳</button>
+      <button id="tbl-upright">Upright</button>
+      <button id="tbl-smaller" aria-label="Smaller">−</button>
+      <button id="tbl-bigger" aria-label="Bigger">+</button>
+      <button id="tbl-flip">Turn over</button>
+      <button id="tbl-fade">See-through</button>
+    </div>
+    <button id="tbl-reset">Reset table</button>
+  </div>
 </section>
 
 <div id="zoom" hidden>

@@ -6,6 +6,7 @@ import { buildRoom } from './room-view.js';
 import { initSounds, play, isMuted, setMuted } from './sounds.js';
 import { showBook, hideBook } from './book-view.js';
 import { showDecoder, hideDecoder } from './decoder-view.js';
+import { showTable, hideTable } from './table-view.js';
 
 const $ = (id) => document.getElementById(id);
 
@@ -419,6 +420,7 @@ async function route() {
   $('inv-page').hidden = true;
   hideBook();
   hideDecoder();
+  hideTable();
   const bk = h.match(/^\/book\/(\w+)(?:\/([\w-]+))?$/);
   if (!(m && m[1] === currentRoomId)) hideFound();
 
@@ -439,6 +441,9 @@ async function route() {
   } else if (h === '/decoder') {
     hideDoor();
     showDecoder();
+  } else if (h === '/table') {
+    hideDoor();
+    showTable(tableItems());
   } else if (bk) {
     hideDoor();
     showBook(bk[1], bk[2]);
@@ -465,6 +470,18 @@ document.querySelectorAll('[data-close]').forEach((b) => b.addEventListener('cli
 $('btn-out').addEventListener('click', () => { location.hash = ''; });
 document.querySelectorAll('[data-book]').forEach((b) => b.addEventListener('click', () => { location.hash = `/book/${b.dataset.book}`; }));
 $('btn-decoder').addEventListener('click', () => { location.hash = '/decoder'; });
+$('btn-table').addEventListener('click', () => { location.hash = '/table'; });
+// everything collected (not the game books) can be laid out on the table
+function tableItems() {
+  const out = [];
+  for (const [id, meta] of unlocked) {
+    (meta.items || []).forEach((it, n) => {
+      if (it.category === 'game') return;
+      out.push({ key: `${id}:${n}`, name: it.name, front: `doors/${id}/${it.front}`, back: it.back ? `doors/${id}/${it.back}` : null, size: it.tableSize });
+    });
+  }
+  return out;
+}
 $('btn-inv').addEventListener('click', () => { location.hash = '/inventory'; });
 
 function decoderCard() {

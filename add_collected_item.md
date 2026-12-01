@@ -36,5 +36,6 @@ Collected items are grouped under headers. Items sit under their door's `"day"` 
 Serve (`python3 -m http.server 8765`) and open `http://localhost:8765/#/inventory`. Confirm the tile shows under the right header, and that a front/back item enlarges and turns over.
 
 Notes:
+- Optional `"tableSize": 1.4` on an item scales it on the Table page (default 1).
 - The "Decoder table" tile is built in and always first. Don't add it to a door.
 - A legacy `"item": {"name": "..."}` (no pictures) shows as a plain link to the door; prefer `items`.
