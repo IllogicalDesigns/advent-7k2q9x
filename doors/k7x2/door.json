@@ -36,5 +36,9 @@
       "front": "story_front.jpg",
       "back": "story_back.jpg"
     }
-  ]
+  ],
+  "story": {
+    "id": "dec-01",
+    "title": "1st of December"
+  }
 }

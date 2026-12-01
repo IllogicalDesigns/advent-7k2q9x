@@ -38,10 +38,13 @@ Crop `FLAP.jpg` to just the flap (drop fingers/background, keep the notch on the
 Add `doors/<id>/door.json` (a door with no `door.json` stays closed, so commit it on the day):
 
     { "title": "...", "text": ["story/riddle text"], "images": [], "model": null, "interact": false,
+      "story": { "id": "dec-02", "title": "2nd of December" },
       "items": [ { "name": "Riddle card A1", "front": "a1_front.jpg", "back": "a1_back.jpg" } ] }
 
 Item pictures go in the same folder; `back` is optional (no turn-over). Optional `"room": {"back": "other.jpg"}` renames textures.
-Add the day's story pages under `data/books/story/` and a section in `data/books/story.json`.
+Add the day's story pages under `data/books/story/` and a section in `data/books/story.json` (see `add_story_page.md`); `story.id` must match that section's `id`.
+
+The first time a player opens the door, the flap swings open and a "You found…" panel lists every entry in `items` plus a "New story chapter" card from `story`. Until then its items show dimmed in Collected items. This is remembered per browser (`?reset` on the URL clears it). Nothing extra to add: it is driven by `items` and `story`.
 
 ## 5. Check
 Serve (`python3 -m http.server 8765`), open `http://localhost:8765/#/door/<id>`. The room should show all five walls with the flap open on the right; click the flap to shut it. Re-do the corner picks if a wall looks warped.

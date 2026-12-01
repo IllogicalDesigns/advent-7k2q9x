@@ -3,7 +3,7 @@ let sections = [], sec = 0, idx = 0, base = '';
 
 export function hideBook() { $('book-page').hidden = true; }
 
-export async function showBook(name) {
+export async function showBook(name, secId) {
   let data;
   try {
     const r = await fetch(`data/books/${name}.json`, { cache: 'no-store' });
@@ -16,7 +16,7 @@ export async function showBook(name) {
   // "sections" = chapters made of page pictures; "pages" = a single section of text/images
   sections = data.sections || [{ title: '', pages: data.pages || [] }];
   base = `data/books/${name}/`;
-  sec = 0; idx = 0;
+  sec = Math.max(0, sections.findIndex((s) => s.id === secId)); idx = 0;
   renderTabs();
   render();
   $('book-page').hidden = false;

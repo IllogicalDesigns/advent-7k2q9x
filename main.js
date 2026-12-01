@@ -8,6 +8,20 @@ import { showDecoder, hideDecoder } from './decoder-view.js';
 
 const $ = (id) => document.getElementById(id);
 
+// ---------- which doors the player has opened (this browser only) ----------
+const SEEN_KEY = 'advent_seen';
+if (location.search.includes('reset')) { try { localStorage.removeItem(SEEN_KEY); } catch { /* ignore */ } }
+const seenSet = () => { try { return new Set(JSON.parse(localStorage.getItem(SEEN_KEY) || '[]')); } catch { return new Set(); } };
+const hasSeen = (id) => seenSet().has(id);
+const markSeen = (id) => { try { const s = seenSet(); s.add(id); localStorage.setItem(SEEN_KEY, JSON.stringify([...s])); } catch { /* ignore */ } };
+
+// ---------- loading progress (drives the bar on the loading screen) ----------
+let ldMax = 0.06;
+THREE.DefaultLoadingManager.onProgress = (url, loaded, total) => {
+  ldMax = Math.max(ldMax, Math.min(0.95, loaded / total));
+  $('ld-fill').style.width = ldMax * 100 + '%';
+};
+
 // ---------- state ----------
 const doorDefs = await (await fetch('data/doors.json')).json();
 const unlocked = new Map(); // id -> door.json contents (only for doors you've published)
@@ -205,10 +219,50 @@ async function enterRoom(id) {
   tw = null;
   controls.enablePan = true; controls.minDistance = 0.5; controls.maxDistance = 8;
   camera.position.set(0.45, 0.1, 3.9); controls.target.set(0.45, 0, 0); controls.update();
+  $('btn-found').hidden = false;
+  if (!hasSeen(id)) { // first time: the flap swings open, then show what was behind the door
+    room.shut();
+    setTimeout(() => { if (currentRoomId === id) room.open(); }, 500);
+    setTimeout(() => { if (currentRoomId === id) showFound(id); }, 1900);
+  }
 }
+
+// ---------- "You found…" panel ----------
+function showFound(id) {
+  const meta = unlocked.get(id);
+  markSeen(id);
+  const list = $('found-list');
+  list.replaceChildren();
+  let n = 0;
+  const add = (el) => { el.style.animationDelay = `${0.18 * n++}s`; list.appendChild(el); };
+  for (const it of meta.items || []) {
+    const card = document.createElement('button');
+    card.className = 'found-card';
+    card.append(
+      Object.assign(document.createElement('img'), { src: `doors/${id}/${it.front}`, alt: it.name }),
+      Object.assign(document.createElement('span'), { textContent: it.name }));
+    card.addEventListener('click', () => openZoom(id, it));
+    add(card);
+  }
+  if (meta.story) {
+    const card = document.createElement('button');
+    card.className = 'found-card story';
+    card.append(
+      Object.assign(document.createElement('b'), { textContent: '📖' }),
+      Object.assign(document.createElement('span'), { textContent: `New story chapter: ${meta.story.title}` }),
+      Object.assign(document.createElement('em'), { textContent: 'Read it' }));
+    card.addEventListener('click', () => { location.hash = `/book/story/${meta.story.id}`; });
+    add(card);
+  }
+  $('found').hidden = false;
+}
+function hideFound() { $('found').hidden = true; }
+$('found-ok').addEventListener('click', hideFound);
+$('btn-found').addEventListener('click', () => { if (currentRoomId) showFound(currentRoomId); });
 function exitRoom() {
   if (mode !== 'room') return;
   mode = 'box'; activeScene = scene; currentRoom = null; currentRoomId = null;
+  hideFound(); $('btn-found').hidden = true;
   controls.enablePan = false; controls.minDistance = boxR * 0.4; controls.maxDistance = boxR * 5;
   camera.position.copy(boxView.pos); controls.target.copy(boxView.target);
 }
@@ -279,7 +333,8 @@ async function route() {
   $('inv-page').hidden = true;
   hideBook();
   hideDecoder();
-  const bk = h.match(/^\/book\/(\w+)$/);
+  const bk = h.match(/^\/book\/(\w+)(?:\/([\w-]+))?$/);
+  if (!(m && m[1] === currentRoomId)) hideFound();
 
   if (m && unlocked.has(m[1]) && doorNodes.has(m[1])) {
     const id = m[1];
@@ -300,7 +355,7 @@ async function route() {
     showDecoder();
   } else if (bk) {
     hideDoor();
-    showBook(bk[1]);
+    showBook(bk[1], bk[2]);
   } else if (h === '/inventory') {
     hideDoor();
     buildInventory();
@@ -317,8 +372,9 @@ async function route() {
 }
 addEventListener('hashchange', route);
 document.querySelectorAll('[data-close]').forEach((b) => b.addEventListener('click', () => {
-  const info = location.hash.match(/^#\/door\/(\w+)\/info$/); // closing the notes returns to the room
-  location.hash = info ? `/door/${info[1]}` : '';
+  // closing a page opened from inside a door returns to that door's room; otherwise back to the box
+  const info = location.hash.match(/^#\/door\/(\w+)\/info$/);
+  location.hash = info ? `/door/${info[1]}` : (focused && mode === 'room' ? `/door/${focused}` : '');
 }));
 $('btn-out').addEventListener('click', () => { location.hash = ''; });
 document.querySelectorAll('[data-book]').forEach((b) => b.addEventListener('click', () => { location.hash = `/book/${b.dataset.book}`; }));
@@ -336,6 +392,8 @@ function buildInventory() {
   decPic.addEventListener('click', () => { location.hash = '/decoder'; });
   dec.append(decPic, Object.assign(document.createElement('span'), { textContent: 'Decoder table (tap to open)' }));
   ul.appendChild(dec);
+  const waiting = [...unlocked.keys()].some((id) => !hasSeen(id) && (unlocked.get(id).items || []).length);
+  $('inv-note').hidden = !waiting;
   for (const [id, meta] of unlocked) {
     for (const it of meta.items || []) ul.appendChild(itemCard(id, it));
     if (meta.item) {
@@ -349,7 +407,7 @@ function buildInventory() {
 // a collected item tile: click to zoom in
 function itemCard(id, it) {
   const li = document.createElement('li');
-  li.className = 'inv-card';
+  li.className = 'inv-card' + (hasSeen(id) ? '' : ' dim'); // dimmed until its door has been opened
   const pic = document.createElement('div');
   pic.className = 'flip';
   pic.style.cursor = 'zoom-in';
@@ -409,7 +467,11 @@ function frame(now) {
   renderer.render(activeScene, camera);
 }
 requestAnimationFrame(frame);
+$('ld-fill').style.width = '100%';
+await new Promise((r) => setTimeout(r, Math.max(350, 1600 - performance.now()))); // let the loading screen be seen
 $('loading').classList.add('done');
+document.body.classList.remove('loading');
+setTimeout(() => $('loading').remove(), 1000);
 route();
 
 function buildFlap(bb) {

@@ -12,7 +12,7 @@
 } }
 </script>
 </head>
-<body>
+<body class="loading">
 <div id="glow"></div>
 <canvas id="stars"></canvas>
 <canvas id="scene"></canvas>
@@ -24,6 +24,7 @@
       <span class="mouse">Scroll to zoom<br>Drag to orbit<br>Click to interact</span>
     </div>
     <button id="btn-out" hidden>⤺ Zoom out</button>
+    <button id="btn-found" hidden>What's here</button>
   </div>
   <div id="side">
     <button data-book="help">Instructions</button>
@@ -34,7 +35,24 @@
 </nav>
 <div id="toast" hidden></div>
 <button id="open-prompt">Tap to open ✦</button>
-<div id="loading">Loading the box…</div>
+<div id="loading">
+  <div class="ld-inner">
+    <svg class="ld-star" viewBox="-30 -30 60 60" aria-hidden="true">
+      <circle class="ld-ring" r="26" fill="none" stroke="rgba(242,193,78,.45)" stroke-width=".6" stroke-dasharray="2 3"/>
+      <g class="ld-orbit"><circle cx="26" cy="0" r="2.2" fill="#7fd6e0"/></g>
+      <polygon class="ld-core" fill="#f2c14e" points="0,-14 4.1,-4.7 14.2,-3.9 6.4,2.8 8.8,12.6 0,7.3 -8.8,12.6 -6.4,2.8 -14.2,-3.9 -4.1,-4.7"/>
+    </svg>
+    <div class="ld-title">The Intergalactic Race</div>
+    <div class="ld-bar"><i id="ld-fill"></i></div>
+    <div class="ld-msg" id="ld-msg">Warming up the engines…</div>
+  </div>
+</div>
+
+<section id="found" hidden>
+  <div class="found-title">You found…</div>
+  <div id="found-list"></div>
+  <button id="found-ok">Got it</button>
+</section>
 
 <section id="door-page" class="panel" hidden>
   <button class="close" data-close>✕</button>
@@ -48,6 +66,7 @@
 <section id="inv-page" class="panel" hidden>
   <button class="close" data-close>✕</button>
   <h2>Collected items</h2>
+  <p id="inv-note" hidden>Dimmed items are waiting behind a door you haven't opened yet. You can still look at them.</p>
   <ul id="inv-list"></ul>
 </section>
 
@@ -84,6 +103,10 @@
   <button id="zoom-flip" hidden>Turn over ⟳</button>
 </div>
 
+<script>
+(function(){var m=["Warming up the engines…","Hitching up the reindeer…","Plotting a course through the stars…","Polishing the sleigh…","Counting the doors…"],i=0,el=document.getElementById("ld-msg");
+setInterval(function(){i=(i+1)%m.length;if(el)el.textContent=m[i];},1700);})();
+</script>
 <script type="module" src="starfield.js"></script>
 <script type="module" src="main.js"></script>
 </body>

@@ -76,6 +76,8 @@ export async function buildRoom(id, meta, outsideDefault) {
     group,
     flapMeshes: [outer, inner],
     isOpen: () => target !== 0,
+    shut() { hinge.rotation.y = 0; target = 0; },
+    open() { target = OPEN; },
     toggle() { target = target === 0 ? OPEN : 0; },
     update() { hinge.rotation.y += (target - hinge.rotation.y) * 0.12; },
   };
