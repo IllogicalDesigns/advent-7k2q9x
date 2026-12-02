@@ -69,6 +69,33 @@
      ]
     }
    ]
+  },
+  {
+   "id": "dec-02",
+   "title": "2nd of December",
+   "audio": "dec-02/dec_2_narration.m4a",
+   "pages": [
+    {
+     "images": [
+      "dec-02/page1.jpg"
+     ],
+     "text": [
+      "Oh great! It's no wonder that Klaus got his vehicle at a bargain price – the thing clearly has issues!",
+      "You think enviously of the streamlined sleigh on which the rabbit zoomed away. Ah well, no point dwelling on it, that will only make things worse!",
+      "Where is Klaus now? If he takes much longer, the others will have finished before your pilot even gets behind the wheel. You return to the toilets and this time you bang on the door loudly. “Klaus!” you shout angrily, “Get a move on!”",
+      "“Relax,” Klaus calls from inside, “I ate two bowls of pea soup earlier, and it's in your own interest that I finish things here in peace. Why don't you start the engine? The dealer said it takes a while to warm up anyway. Oh, and he wasn't quite sure which key was the right one, so he just left a few in the cockpit. One of them should fit.”",
+      "You're about to leave when Klaus calls after you: “The dealer said he left a note somewhere with a reminder. You'll be fine.”",
+      "“If you say so,” you think, shaking your head. You make your way back to the spaceship and climb into the cockpit.",
+      "Please turn the page. Now open door 2!",
+      "Behind you will find: 1 riddle card B1, 5 strange items ‘keys’"
+     ]
+    },
+    {
+     "images": [
+      "dec-02/page2.jpg"
+     ]
+    }
+   ]
   }
  ]
 }

@@ -1,0 +1,54 @@
+{
+  "title": "Door 2",
+  "text": [
+    "This is placeholder content for the second door."
+  ],
+  "images": [],
+  "model": null,
+  "interact": false,
+  "items": [
+    {
+      "name": "Riddle card B1",
+      "front": "b1_front.jpg",
+      "back": "b1_back.jpg"
+    },
+    {
+      "name": "Strange item: key 1",
+      "front": "key1.png",
+      "tableSize": 0.9
+    },
+    {
+      "name": "Strange item: key 2",
+      "front": "key2.png",
+      "tableSize": 0.9
+    },
+    {
+      "name": "Strange item: key 3",
+      "front": "key3.png",
+      "tableSize": 0.9
+    },
+    {
+      "name": "Strange item: key 4",
+      "front": "key4.png",
+      "tableSize": 0.9
+    },
+    {
+      "name": "Strange item: key 5",
+      "front": "key5.png",
+      "tableSize": 0.9
+    }
+  ],
+  "story": {
+    "id": "dec-02",
+    "title": "2nd of December"
+  },
+  "day": "December 2nd",
+  "dayNum": 2,
+  "tableExtras": [
+    {
+      "name": "Wiring page",
+      "front": "wiring.jpg",
+      "size": 1.5
+    }
+  ]
+}

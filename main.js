@@ -126,6 +126,9 @@ function buildPlaceholder() {
   for (let r = 0; r < 4; r++) for (let c = 0; c < 6; c++) slots.push([c, r]);
   const [door1] = slots.splice(slots.findIndex(([c, r]) => c === 5 && r === 2), 1);
   slots.unshift(door1);
+  // door 2 is third column, third row on the real box; the rest follow in order
+  const [door2] = slots.splice(slots.findIndex(([c, r]) => c === 2 && r === 2), 1);
+  slots.splice(1, 0, door2);
 
   const dw = IMG.cw / IMG.w * W, dh = IMG.ch / IMG.h * H, dd = 0.08;
   doorDefs.forEach((d, i) => {
@@ -472,12 +475,22 @@ document.querySelectorAll('[data-book]').forEach((b) => b.addEventListener('clic
 $('btn-decoder').addEventListener('click', () => { location.hash = '/decoder'; });
 $('btn-table').addEventListener('click', () => { location.hash = '/table'; });
 // everything collected (not the game books) can be laid out on the table
+// the box pieces come first so they sit underneath: some puzzles need things placed on the box
+const BOX_PIECES = [
+  { key: 'box:front', name: 'Box: door front', front: 'models/box_front.jpg', size: 1.7 },
+  { key: 'box:cover', name: 'Box: cover', front: 'models/flap_outer.jpg', size: 1.4 },
+  { key: 'box:lid', name: 'Box: lid inner', front: 'models/flap_inner.jpg', size: 1.4 },
+];
 function tableItems() {
-  const out = [];
+  const out = BOX_PIECES.map((p) => ({ ...p, back: null }));
   for (const [id, meta] of unlocked) {
     (meta.items || []).forEach((it, n) => {
       if (it.category === 'game') return;
       out.push({ key: `${id}:${n}`, name: it.name, front: `doors/${id}/${it.front}`, back: it.back ? `doors/${id}/${it.back}` : null, size: it.tableSize });
+    });
+    // pictures that go on the table but are not collected items (e.g. a page of the story sheet)
+    (meta.tableExtras || []).forEach((it, n) => {
+      out.push({ key: `${id}:x${n}`, name: it.name, front: `doors/${id}/${it.front}`, back: null, size: it.size });
     });
   }
   return out;

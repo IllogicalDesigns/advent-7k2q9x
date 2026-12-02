@@ -40,11 +40,13 @@ export function showTable(list) {
     el.style.width = `${base * (it.size || 1)}px`;
     el.addEventListener('pointerdown', (e) => down(e, it.key, el));
     el.addEventListener('wheel', (e) => wheel(e, it.key), { passive: false });
+    el.hidden = !!state[it.key].gone;
     surface.appendChild(el);
     skin(it.key);
   });
   layer();
   select(null);
+  tray();
 }
 
 const itemOf = (k) => items.find((i) => i.key === k);
@@ -121,6 +123,22 @@ function wheel(e, k) {
 }
 const clamp = (v, a, b) => Math.max(a, Math.min(b, v));
 
+// ---------- remove / put back ----------
+function tray() { // removed items wait here until the player puts them back
+  const gone = items.filter((i) => state[i.key]?.gone);
+  $('tbl-tray').hidden = !gone.length;
+  $('tbl-tray').replaceChildren(
+    Object.assign(document.createElement('span'), { textContent: 'Off the table:' }),
+    ...gone.map((i) => {
+      const b = Object.assign(document.createElement('button'), { textContent: `+ ${i.name}`, title: 'Put back on the table' });
+      b.addEventListener('click', () => {
+        state[i.key].gone = 0; elOf(i.key).hidden = false; toFront(i.key); select(i.key); tray();
+      });
+      return b;
+    }),
+  );
+}
+
 // ---------- toolbar ----------
 const act = (id, f) => $(id).addEventListener('click', () => { if (!sel) return; f(state[sel]); place(sel); skin(sel); save(); });
 act('tbl-left', (s) => { s.rot -= 15; });
@@ -130,6 +148,10 @@ act('tbl-flip', (s) => { s.flip ^= 1; });
 act('tbl-fade', (s) => { s.alpha = s.alpha > 0.8 ? 0.65 : s.alpha > 0.5 ? 0.4 : 1; });
 act('tbl-bigger', (s) => { s.scale = clamp(s.scale * 1.12, 0.2, 6); });
 act('tbl-smaller', (s) => { s.scale = clamp(s.scale / 1.12, 0.2, 6); });
+$('tbl-remove').addEventListener('click', () => {
+  if (!sel) return;
+  state[sel].gone = 1; elOf(sel).hidden = true; select(null); tray(); save();
+});
 $('tbl-reset').addEventListener('click', () => {
   try { localStorage.removeItem(KEY); } catch { /* ignore */ }
   showTable(items);
