@@ -150,5 +150,8 @@ body.loading #btn-mute{opacity:0;pointer-events:none}
 #book-audio{width:100%;margin:0 0 16px}
 .tbl-item[hidden]{display:none}
 #tbl-tray{flex:1 1 100%;display:flex;flex-wrap:wrap;gap:6px;align-items:center;font-size:13px;opacity:.9}
+#tbl-tray{flex-direction:column;align-items:flex-start}
+#tbl-tray .tray-group{display:flex;flex-wrap:wrap;gap:6px;align-items:center}
+#tbl-tray .tray-title{font-weight:600}
 #tbl-tray button{padding:6px 10px;min-width:0;font-size:13px}
 #tbl-tray[hidden]{display:none}

@@ -96,6 +96,31 @@
      ]
     }
    ]
+  },
+  {
+   "id": "dec-03",
+   "title": "3rd of December",
+   "audio": "dec-03/dec_3_narration.m4a",
+   "pages": [
+    {
+     "images": [
+      "dec-03/page1.jpg"
+     ],
+     "text": [
+      "The engine has been warming up and rattling worryingly for a good 15 minutes, when finally Klaus comes out of the bar! He carries some large bags, which he hands to you to put into the spaceship.",
+      "“Here, Tom has prepared provisions for our journey. Nice of him, right?”",
+      "Klaus settles into the driver's seat and instructs you to climb into the area behind it. It is relatively cramped and seems to be a machine room and a lounge room in one. Not exactly comfortable.",
+      "Klaus steers the spaceship to the starting line and you look over his shoulder through the windshield. As expected, you're so late that the launch pad is already pretty empty. The others have flown off and are slowly disappearing into the distance. Due to the turbulence caused by the crafts, the starting flag has become detached from the mast and is drifting away in the wind.",
+      "Please turn the page. Now open door 3!",
+      "Behind you will find: 2 riddle cards C1/C2, 1 strange item ‘handkerchief’"
+     ]
+    },
+    {
+     "images": [
+      "dec-03/page2.jpg"
+     ]
+    }
+   ]
   }
  ]
 }

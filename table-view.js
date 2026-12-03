@@ -23,12 +23,15 @@ export function showTable(list) {
   surface.replaceChildren();
   sel = null;
   const W = surface.clientWidth, H = surface.clientHeight, base = Math.min(W, H) * 0.42;
-  list.forEach((it, n) => {
+  let slot = 0; // grid slot among items that start on the table, so off-table ones leave no gaps
+  list.forEach((it) => {
     if (!state[it.key]) { // first time: scatter in a loose grid
+      const n = it.startOn ? slot++ : 0;
       const cols = Math.max(1, Math.floor(W / (base * 0.9)));
       state[it.key] = {
         x: (((n % cols) + 0.5) / cols) * W, y: (Math.floor(n / cols) + 0.6) * base * 0.75,
         rot: 0, flip: 0, alpha: 1, scale: 1,
+        gone: it.startOn ? 0 : 1, // only today's items start on the table
       };
     }
     const el = document.createElement('div');
@@ -124,19 +127,28 @@ function wheel(e, k) {
 const clamp = (v, a, b) => Math.max(a, Math.min(b, v));
 
 // ---------- remove / put back ----------
-function tray() { // removed items wait here until the player puts them back
+function tray() { // items off the table wait here, grouped by day, until the player puts them on
   const gone = items.filter((i) => state[i.key]?.gone);
   $('tbl-tray').hidden = !gone.length;
-  $('tbl-tray').replaceChildren(
-    Object.assign(document.createElement('span'), { textContent: 'Off the table:' }),
-    ...gone.map((i) => {
-      const b = Object.assign(document.createElement('button'), { textContent: `+ ${i.name}`, title: 'Put back on the table' });
+  const groups = new Map();
+  for (const i of gone) {
+    const g = i.group || 'Other';
+    if (!groups.has(g)) groups.set(g, { order: i.groupOrder ?? 999, list: [] });
+    groups.get(g).list.push(i);
+  }
+  const rows = [...groups.entries()].sort((a, b) => a[1].order - b[1].order).map(([name, g]) => {
+    const row = Object.assign(document.createElement('div'), { className: 'tray-group' });
+    row.append(Object.assign(document.createElement('span'), { textContent: `${name}:` }));
+    for (const i of g.list) {
+      const b = Object.assign(document.createElement('button'), { textContent: `+ ${i.name}`, title: 'Put on the table' });
       b.addEventListener('click', () => {
         state[i.key].gone = 0; elOf(i.key).hidden = false; toFront(i.key); select(i.key); tray();
       });
-      return b;
-    }),
-  );
+      row.append(b);
+    }
+    return row;
+  });
+  $('tbl-tray').replaceChildren(Object.assign(document.createElement('span'), { textContent: 'Off the table', className: 'tray-title' }), ...rows);
 }
 
 // ---------- toolbar ----------

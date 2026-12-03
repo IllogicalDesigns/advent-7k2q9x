@@ -347,6 +347,7 @@ canvas.addEventListener('pointerup', (ev) => {
 });
 
 // ---------- shimmer: the door(s) waiting to be opened sparkle on the box ----------
+const SHIMMER_DOORS = ['tx69']; // only today's door sparkles; earlier unlocked doors keep a steady glow
 const shimmer = new Map(); // id -> { plane, tex, ph }
 const calmMotion = matchMedia('(prefers-reduced-motion: reduce)').matches;
 const GLOW_LO = new THREE.Color(0x3a2a08), GLOW_HI = new THREE.Color(0x9a6e18), glowTmp = new THREE.Color();
@@ -372,7 +373,7 @@ function refreshShimmer() {
     shimmer.delete(id);
     setGlow(id, unlocked.has(id) ? 0x3a2a08 : 0);
   }
-  for (const id of unlocked.keys()) {
+  for (const id of SHIMMER_DOORS) {
     const node = doorNodes.get(id);
     if (!node || hasSeen(id) || shimmer.has(id)) continue;
     const bb = new THREE.Box3().setFromObject(node);
@@ -480,17 +481,20 @@ const BOX_PIECES = [
   { key: 'box:front', name: 'Box: door front', front: 'models/box_front.jpg', size: 1.7 },
   { key: 'box:cover', name: 'Box: cover', front: 'models/flap_outer.jpg', size: 1.4 },
   { key: 'box:lid', name: 'Box: lid inner', front: 'models/flap_inner.jpg', size: 1.4 },
-];
+].map((p) => ({ ...p, group: 'Box pieces', groupOrder: -1 }));
 function tableItems() {
   const out = BOX_PIECES.map((p) => ({ ...p, back: null }));
+  // the newest unlocked day is "today": only its items start on the table
+  const latest = Math.max(0, ...[...unlocked.values()].map((m) => m.dayNum ?? 0));
   for (const [id, meta] of unlocked) {
+    const g = { group: meta.day || 'Other', groupOrder: meta.dayNum ?? 999, startOn: (meta.dayNum ?? 0) === latest };
     (meta.items || []).forEach((it, n) => {
       if (it.category === 'game') return;
-      out.push({ key: `${id}:${n}`, name: it.name, front: `doors/${id}/${it.front}`, back: it.back ? `doors/${id}/${it.back}` : null, size: it.tableSize });
+      out.push({ key: `${id}:${n}`, name: it.name, front: `doors/${id}/${it.front}`, back: it.back ? `doors/${id}/${it.back}` : null, size: it.tableSize, ...g });
     });
     // pictures that go on the table but are not collected items (e.g. a page of the story sheet)
     (meta.tableExtras || []).forEach((it, n) => {
-      out.push({ key: `${id}:x${n}`, name: it.name, front: `doors/${id}/${it.front}`, back: null, size: it.size });
+      out.push({ key: `${id}:x${n}`, name: it.name, front: `doors/${id}/${it.front}`, back: null, size: it.size, ...g });
     });
   }
   return out;
