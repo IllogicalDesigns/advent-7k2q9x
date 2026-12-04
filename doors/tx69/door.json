@@ -20,6 +20,10 @@
     {
       "name": "Strange item: handkerchief",
       "front": "handkerchief.jpg"
+    },
+    {
+      "name": "Cut handkerchief",
+      "front": "cut_handkerchief.png"
     }
   ],
   "day": "December 3rd",
