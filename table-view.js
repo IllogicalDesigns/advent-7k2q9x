@@ -127,6 +127,8 @@ function wheel(e, k) {
 const clamp = (v, a, b) => Math.max(a, Math.min(b, v));
 
 // ---------- remove / put back ----------
+// box pieces first, then days newest first, anything undated last
+const rank = (o) => (o < 0 ? -Infinity : o >= 999 ? Infinity : -o);
 function tray() { // items off the table wait here, grouped by day, until the player puts them on
   const gone = items.filter((i) => state[i.key]?.gone);
   $('tbl-tray').hidden = !gone.length;
@@ -136,7 +138,7 @@ function tray() { // items off the table wait here, grouped by day, until the pl
     if (!groups.has(g)) groups.set(g, { order: i.groupOrder ?? 999, list: [] });
     groups.get(g).list.push(i);
   }
-  const rows = [...groups.entries()].sort((a, b) => a[1].order - b[1].order).map(([name, g]) => {
+  const rows = [...groups.entries()].sort((a, b) => rank(a[1].order) - rank(b[1].order)).map(([name, g]) => {
     const row = Object.assign(document.createElement('div'), { className: 'tray-group' });
     row.append(Object.assign(document.createElement('span'), { textContent: `${name}:` }));
     for (const i of g.list) {

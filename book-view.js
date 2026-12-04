@@ -14,7 +14,7 @@ export async function showBook(name, secId) {
   }
   $('book-title').textContent = data.title || '';
   // "sections" = chapters made of page pictures; "pages" = a single section of text/images
-  sections = data.sections || [{ title: '', pages: data.pages || [] }];
+  sections = data.sections ? [...data.sections].reverse() : [{ title: '', pages: data.pages || [] }]; // newest chapter first
   base = `data/books/${name}/`;
   sec = Math.max(0, sections.findIndex((s) => s.id === secId)); idx = 0;
   renderTabs();
