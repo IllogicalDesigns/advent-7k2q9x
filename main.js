@@ -129,6 +129,9 @@ function buildPlaceholder() {
   // door 2 is third column, third row on the real box; the rest follow in order
   const [door2] = slots.splice(slots.findIndex(([c, r]) => c === 2 && r === 2), 1);
   slots.splice(1, 0, door2);
+  // door 3 is first column, top row; door 4 is third column, top row; the rest follow in order
+  const [door4] = slots.splice(slots.findIndex(([c, r]) => c === 2 && r === 0), 1);
+  slots.splice(3, 0, door4);
 
   const dw = IMG.cw / IMG.w * W, dh = IMG.ch / IMG.h * H, dd = 0.08;
   doorDefs.forEach((d, i) => {
@@ -239,6 +242,7 @@ async function enterRoom(id) {
   controls.enablePan = true; controls.minDistance = 0.5; controls.maxDistance = 8;
   camera.position.set(0.45, 0.1, 3.9); controls.target.set(0.45, 0, 0); controls.update();
   $('btn-found').hidden = false;
+  $('btn-story').hidden = !unlocked.get(id)?.story; // link to this door's chapter in the Story book
   if (!hasSeen(id)) { // first time: the flap swings open, then show what was behind the door
     room.shut();
     setTimeout(() => { if (currentRoomId === id) room.open(); }, 500);
@@ -293,10 +297,11 @@ function showFound(id) {
 function hideFound() { $('found').hidden = true; }
 $('found-ok').addEventListener('click', hideFound);
 $('btn-found').addEventListener('click', () => { if (currentRoomId) showFound(currentRoomId); });
+$('btn-story').addEventListener('click', () => { const st = currentRoomId && unlocked.get(currentRoomId)?.story; if (st) location.hash = `/book/story/${st.id}`; });
 function exitRoom() {
   if (mode !== 'room') return;
   mode = 'box'; activeScene = scene; currentRoom = null; currentRoomId = null;
-  hideFound(); $('btn-found').hidden = true;
+  hideFound(); $('btn-found').hidden = true; $('btn-story').hidden = true;
   controls.enablePan = false; controls.minDistance = boxR * 0.4; controls.maxDistance = boxR * 5;
   camera.position.copy(boxView.pos); controls.target.copy(boxView.target);
 }

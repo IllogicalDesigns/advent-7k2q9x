@@ -27,5 +27,9 @@
     }
   ],
   "day": "December 3rd",
-  "dayNum": 3
+  "dayNum": 3,
+  "story": {
+    "id": "dec-03",
+    "title": "3rd of December"
+  }
 }

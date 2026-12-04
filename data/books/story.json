@@ -121,6 +121,33 @@
      ]
     }
    ]
+  },
+  {
+   "id": "dec-04",
+   "title": "4th of December",
+   "audio": "dec-04/dec_4_narration.m4a",
+   "pages": [
+    {
+     "images": [
+      "dec-04/page1.jpg"
+     ],
+     "text": [
+      "Your racer rattles slowly through space. You are travelling so slowly that the field of spaceships in front of you can no longer be seen. But Klaus doesn’t let this bother him. He is currently rummaging through Tom’s bags. “Snack?” he asks, holding out a meatball.",
+      "“No, thank you,” you answer and after a short pause you add: “Klaus, is this really the right time to be eating? Shouldn’t we try to catch up with the others as quickly as possible?”",
+      "“You’re funny,” Klaus replies and bites into the meatball with relish. “I don’t even know which direction we have to go! Before we can catch up with anyone, you have to find out the route.”",
+      "“ME?” you ask, dumbfounded. “Of course,” Klaus replies, smacking his lips. “What do you think I hired you for? The race management gave me a few old star maps when I registered. Apparently possible travel routes are marked on them. Have a look and see if you can find anything useful.”",
+      "You look around the machine/lounge/navigation/bit-of-everything room in search of the maps mentioned. How are you supposed to know where to fly to? Which route are you supposed to take?",
+      "You stop in your tracks. Didn’t the TV reporter ask exactly this question during the preliminary report? And how did the founder of the IMB answer? Yes, that’s right: The LONG and the SHORT of it is that the best racer would find the right path. Was that a hint?",
+      "Please turn the page. Now open door 4!",
+      "Behind you will find: 1 riddle card D1"
+     ]
+    },
+    {
+     "images": [
+      "dec-04/page2.jpg"
+     ]
+    }
+   ]
   }
  ]
 }
