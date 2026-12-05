@@ -155,3 +155,5 @@ body.loading #btn-mute{opacity:0;pointer-events:none}
 #tbl-tray .tray-title{font-weight:600}
 #tbl-tray button{padding:6px 10px;min-width:0;font-size:13px}
 #tbl-tray[hidden]{display:none}
+
+#version{position:fixed;right:10px;bottom:6px;z-index:1;font:11px ui-monospace,monospace;color:rgba(232,230,223,.4);pointer-events:none;user-select:text}

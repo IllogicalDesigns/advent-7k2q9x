@@ -148,6 +148,31 @@
      ]
     }
    ]
+  },
+  {
+   "id": "dec-05",
+   "title": "5th of December",
+   "audio": "dec-05/dec_5_narration.m4a",
+   "pages": [
+    {
+     "images": [
+      "dec-05/page1.jpg"
+     ],
+     "text": [
+      "Okay, so you’ve figured out the right direction. But that doesn’t solve the problem that the other teams are way, way ahead of you. You wonder if there is a shortcut you could use. You would have to ask local people about this.",
+      "“Klaus,” you call to your pilot in the cockpit, who is now eating Tom’s potato salad, “head to the planet over there. I want to ask the residents if they know a shortcut!”",
+      "A little later you land on a very barren planet. Sand and rocks as far as the eye can see. Suddenly, you spot little green figures waving happily at you. Funny, you think to yourself, on Earth people always talk about little green men in space. They actually seem to exist here. But wait, there are also yellow ones ... and red ones ... and purple ones ... Wow, there are loads of them. They stream towards the spaceship making strange sounds. This is a language you’ve never heard before.",
+      "“This planet is called Murmelor,” says Klaus. “Do you speak Murmelorian? No, me neither! If you want to talk to them, you’ll have to learn their language first!”",
+      "Please turn the page. Now open door 5!",
+      "Behind you will find: 1 riddle card E1"
+     ]
+    },
+    {
+     "images": [
+      "dec-05/page2.jpg"
+     ]
+    }
+   ]
   }
  ]
 }
