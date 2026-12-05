@@ -14,7 +14,7 @@ Inputs: the day number `N`, and which door it is (the user usually marks it on a
 
     px0 = 80 + c*285      py0 = 85 + r*257      size 285 x 198
 
-Known doors: 1 = (c5, r2), 2 = (c2, r2), 3 = (c0, r0), 4 = (c2, r0), 5 = (c5, r3). The slot list in `buildPlaceholder()` in `main.js` gives the rest.
+Known doors: 1 = (c5, r2), 2 = (c2, r2), 3 = (c0, r0), 4 = (c2, r0), 5 = (c5, r3), 6 = (c4, r2). The slot list in `buildPlaceholder()` in `main.js` gives the rest.
 
 Look at the cell first to confirm it is the right door (symbols above the orb):
 
@@ -24,7 +24,7 @@ Look at the cell first to confirm it is the right door (symbols above the orb):
 The orb sits near the bottom of the cell, centre about (+110, +165) from the cell's top-left, roughly 52 px across. It shifts a few px per door, so read it off the zoomed crop (divide zoomed coordinates by 3).
 
 ## 3. Paint the digit
-Dark grey, DejaVu Sans, 36 pt, top-left anchored. Pick the offset so the digit is centred on the orb (for a single digit, offset about (-10, -17) from the orb centre; the previous labels were door 2 at +752+748, door 3 at +175+233, door 4 at +753+238 and door 5 at +1608+1003):
+Dark grey, DejaVu Sans, 36 pt, top-left anchored. Pick the offset so the digit is centred on the orb (for a single digit, offset about (-10, -17) from the orb centre; the previous labels were door 2 at +752+748, door 3 at +175+233, door 4 at +753+238, door 5 at +1608+1003 and door 6 at +1322+748):
 
     magick models/box_front.jpg -font DejaVu-Sans -pointsize 36 -fill '#3a3835' \
       -gravity NorthWest -annotate +X+Y 'N' -quality 92 models/box_front.jpg

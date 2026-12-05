@@ -1,0 +1,21 @@
+{
+  "title": "Door 6",
+  "text": [
+    "This is placeholder content for the sixth door."
+  ],
+  "images": [],
+  "model": null,
+  "interact": false,
+  "items": [
+    { "name": "Riddle card F1", "front": "f1_front.jpg", "back": "f1_back.jpg" },
+    { "name": "Riddle card F2", "front": "f2_front.jpg", "back": "f2_back.jpg" },
+    { "name": "Riddle card F3", "front": "f3_front.jpg", "back": "f3_back.jpg" },
+    { "name": "Riddle card F4", "front": "f4_front.jpg", "back": "f4_back.jpg" }
+  ],
+  "day": "December 6th",
+  "dayNum": 6,
+  "story": {
+    "id": "dec-06",
+    "title": "6th of December"
+  }
+}
