@@ -38,11 +38,20 @@ THREE.DefaultLoadingManager.onProgress = (url, loaded, total) => {
 
 // ---------- state ----------
 const doorDefs = await (await fetch('data/doors.json')).json();
+// Every door with a story also yields its story book's illustration page (page2) as a collected item,
+// unless the door sets "storyPage": false (days 1, 2 and 4 already list their own photo of that page).
+const itemSrc = (id, f) => (f.startsWith('data/') ? f : `doors/${id}/${f}`);
+function withStoryPage(meta) {
+  if (meta.story && meta.storyPage !== false) {
+    (meta.items ||= []).push({ name: `Story page: ${meta.story.title}`, front: `data/books/story/${meta.story.id}/page2.jpg`, tableSize: 1.5 });
+  }
+  return meta;
+}
 const unlocked = new Map(); // id -> door.json contents (only for doors you've published)
 await Promise.all(doorDefs.map(async (d) => {
   try {
     const r = await fetch(`doors/${d.id}/door.json`, { cache: 'no-store' });
-    if (r.ok) unlocked.set(d.id, await r.json());
+    if (r.ok) unlocked.set(d.id, withStoryPage(await r.json()));
   } catch { /* not published yet */ }
 }));
 
@@ -280,7 +289,7 @@ function showFound(id) {
     const card = document.createElement('button');
     card.className = 'found-card';
     card.append(
-      Object.assign(document.createElement('img'), { src: `doors/${id}/${it.front}`, alt: it.name }),
+      Object.assign(document.createElement('img'), { src: itemSrc(id, it.front), alt: it.name }),
       Object.assign(document.createElement('span'), { textContent: it.name }));
     card.addEventListener('click', () => openZoom(id, it));
     add(card);
@@ -498,11 +507,11 @@ function tableItems() {
     const g = { group: meta.day || 'Other', groupOrder: meta.dayNum ?? 999, startOn: (meta.dayNum ?? 0) === latest };
     (meta.items || []).forEach((it, n) => {
       if (it.category === 'game') return;
-      out.push({ key: `${id}:${n}`, name: it.name, front: `doors/${id}/${it.front}`, back: it.back ? `doors/${id}/${it.back}` : null, size: it.tableSize, ...g });
+      out.push({ key: `${id}:${n}`, name: it.name, front: itemSrc(id, it.front), back: it.back ? itemSrc(id, it.back) : null, size: it.tableSize, ...g });
     });
     // pictures that go on the table but are not collected items (e.g. a page of the story sheet)
     (meta.tableExtras || []).forEach((it, n) => {
-      out.push({ key: `${id}:x${n}`, name: it.name, front: `doors/${id}/${it.front}`, back: null, size: it.size, ...g });
+      out.push({ key: `${id}:x${n}`, name: it.name, front: itemSrc(id, it.front), back: null, size: it.size, ...g });
     });
   }
   return out;
@@ -543,7 +552,7 @@ function buildInventory() {
   }
   const waiting = [...unlocked].some(([id, meta]) => !hasSeen(id) && (meta.items || []).some((it) => it.category !== 'game'));
   $('inv-note').hidden = !waiting;
-  for (const g of [game, ...[...days.values()].sort((x, y) => x.order - y.order)]) {
+  for (const g of [game, ...[...days.values()].sort((x, y) => y.order - x.order)]) { // newest day first
     const head = Object.assign(document.createElement('h3'), { className: 'inv-head', textContent: g.title });
     const grid = Object.assign(document.createElement('ul'), { className: 'inv-grid' });
     grid.append(...g.cards);
@@ -559,7 +568,7 @@ function itemCard(id, it) {
   const pic = document.createElement('div');
   pic.className = 'flip';
   pic.style.cursor = 'zoom-in';
-  pic.appendChild(Object.assign(document.createElement('img'), { src: `doors/${id}/${it.front}`, alt: it.name, className: 'f' }));
+  pic.appendChild(Object.assign(document.createElement('img'), { src: itemSrc(id, it.front), alt: it.name, className: 'f' }));
   pic.addEventListener('click', () => openZoom(id, it));
   li.append(pic, Object.assign(document.createElement('span'), { textContent: `${it.name} (tap to enlarge)` }));
   return li;
@@ -568,7 +577,7 @@ function itemCard(id, it) {
 // zoomed view of one item; cards with a back can be turned over
 let zoomState = null;
 function openZoom(id, it) {
-  zoomState = { src: [`doors/${id}/${it.front}`, it.back ? `doors/${id}/${it.back}` : null], side: 0 };
+  zoomState = { src: [itemSrc(id, it.front), it.back ? itemSrc(id, it.back) : null], side: 0 };
   $('zoom-img').src = zoomState.src[0];
   $('zoom-img').alt = it.name;
   $('zoom-cap').textContent = it.name;

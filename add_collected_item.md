@@ -39,3 +39,6 @@ Notes:
 - Optional `"tableSize": 1.4` on an item scales it on the Table page (default 1).
 - The "Decoder table" tile is built in and always first. Don't add it to a door.
 - A legacy `"item": {"name": "..."}` (no pictures) shows as a plain link to the door; prefer `items`.
+
+## Story page (automatic)
+Every door with a `story` also gets its story book's illustration page (`data/books/story/<id>/page2.jpg`, the back of the story page) as a collected item named "Story page: <title>", placed on the table too. Nothing to add. Set `"storyPage": false` in `door.json` if the door already lists its own photo of that page (doors 1, 2 and 4 do).

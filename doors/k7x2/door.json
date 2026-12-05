@@ -46,5 +46,6 @@
     "title": "1st of December"
   },
   "day": "December 1st",
-  "dayNum": 1
+  "dayNum": 1,
+  "storyPage": false
 }
