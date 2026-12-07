@@ -1,0 +1,62 @@
+{
+  "title": "Door 7",
+  "text": [
+    "This is placeholder content for the seventh door."
+  ],
+  "images": [],
+  "model": null,
+  "interact": false,
+  "items": [
+    {
+      "name": "Riddle card G1: The Magician",
+      "front": "g1_front.jpg",
+      "back": "g1_back.jpg"
+    },
+    {
+      "name": "Riddle card G2: The High Priestess",
+      "front": "g2_front.jpg",
+      "back": "g2_back.jpg"
+    },
+    {
+      "name": "Riddle card G3: The Queen",
+      "front": "g3_front.jpg",
+      "back": "g3_back.jpg"
+    },
+    {
+      "name": "Riddle card G4: The King",
+      "front": "g4_front.jpg",
+      "back": "g4_back.jpg"
+    },
+    {
+      "name": "Riddle card G5: The Hierophant",
+      "front": "g5_front.jpg",
+      "back": "g5_back.jpg"
+    },
+    {
+      "name": "Riddle card G6: The Lovers",
+      "front": "g6_front.jpg",
+      "back": "g6_back.jpg"
+    },
+    {
+      "name": "Riddle card G7: The Chariot",
+      "front": "g7_front.jpg",
+      "back": "g7_back.jpg"
+    },
+    {
+      "name": "Riddle card G8: The Power",
+      "front": "g8_front.jpg",
+      "back": "g8_back.jpg"
+    },
+    {
+      "name": "Riddle card G9: The Hermit",
+      "front": "g9_front.jpg",
+      "back": "g9_back.jpg"
+    }
+  ],
+  "day": "December 7th",
+  "dayNum": 7,
+  "story": {
+    "id": "dec-07",
+    "title": "7th of December"
+  }
+}
