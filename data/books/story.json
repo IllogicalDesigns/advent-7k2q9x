@@ -239,6 +239,36 @@
      ]
     }
    ]
+  },
+  {
+   "id": "dec-08",
+   "title": "8th of December",
+   "audio": "dec-08/dec_8_narration.m4a",
+   "pages": [
+    {
+     "images": [
+      "dec-08/page1.jpg"
+     ],
+     "text": [
+      "You have to hand it to Klaus: The tarot cards idea wasn’t that bad. The path they have shown you feels right. Additionally, you are now finally travelling at a decent speed. At quite a speed, in fact, and you seem to be getting faster with every second. “What’s with the superspeed, Klaus?” you shout.",
+      "“It’s not me,” he calls back, and his usual equanimity has vanished. “I’m not in control! Something is pulling us in!”",
+      "He’s right! The pull gets stronger and stronger, and then you discover the planet from which the attraction originates. Is that ... that looks like a ... “Oh no! This is Kubus, the Cube planet”, Klaus shouts in horror. “It’s super strong! It absorbs everything that comes into its orbit.”",
+      "Klaus appears to be right. Just a fraction of a second later, Kubus swallows you whole. You are starting to get fed up with this. The onboard communicator starts humming, flickering and messages begin to appear ...",
+      "Please turn the page. Now open door 8!",
+      "Behind you will find: 1 riddle card H1"
+     ]
+    },
+    {
+     "images": [
+      "dec-08/page2.jpg"
+     ],
+     "text": [
+      "Hello strangers, welcome to, or rather in, the planet Kubus. If you close the door behind you, you will find yourself inside a Cube. The only way to leave this planet is to solve the Cube by colour. To do this, you are only allowed to make two rotations of 90° each.",
+      "Think about everything that rotates when you rotate a row or column of the cube.",
+      "## Possible rotations:"
+     ]
+    }
+   ]
   }
  ]
 }
