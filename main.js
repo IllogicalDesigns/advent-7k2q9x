@@ -7,6 +7,7 @@ import { initSounds, play, isMuted, setMuted } from './sounds.js';
 import { showBook, hideBook } from './book-view.js';
 import { showDecoder, hideDecoder } from './decoder-view.js';
 import { showTable, hideTable } from './table-view.js';
+import { openCube } from './cube-view.js';
 
 const $ = (id) => document.getElementById(id);
 
@@ -300,7 +301,7 @@ function showFound(id) {
     card.append(
       Object.assign(document.createElement('img'), { src: itemSrc(id, it.front), alt: it.name }),
       Object.assign(document.createElement('span'), { textContent: it.name }));
-    card.addEventListener('click', () => openZoom(id, it));
+    card.addEventListener('click', () => (it.widget ? openCube() : openZoom(id, it)));
     add(card);
   }
   if (meta.story) {
@@ -515,7 +516,7 @@ function tableItems() {
   for (const [id, meta] of unlocked) {
     const g = { group: meta.day || 'Other', groupOrder: meta.dayNum ?? 999, startOn: (meta.dayNum ?? 0) === latest };
     (meta.items || []).forEach((it, n) => {
-      if (it.category === 'game') return;
+      if (it.category === 'game' || it.widget) return; // interactive pieces are not laid out on the table
       out.push({ key: `${id}:${n}`, name: it.name, front: itemSrc(id, it.front), back: it.back ? itemSrc(id, it.back) : null, size: it.tableSize, ...g });
     });
     // pictures that go on the table but are not collected items (e.g. a page of the story sheet)
@@ -576,9 +577,9 @@ function itemCard(id, it) {
   li.className = 'inv-card' + (it.category === 'game' || hasSeen(id) ? '' : ' dim');
   const pic = document.createElement('div');
   pic.className = 'flip';
-  pic.style.cursor = 'zoom-in';
+  pic.style.cursor = it.widget ? 'pointer' : 'zoom-in';
   pic.appendChild(Object.assign(document.createElement('img'), { src: itemSrc(id, it.front), alt: it.name, className: 'f' }));
-  pic.addEventListener('click', () => openZoom(id, it));
+  pic.addEventListener('click', () => (it.widget ? openCube() : openZoom(id, it)));
   li.append(pic, Object.assign(document.createElement('span'), { textContent: `${it.name} (tap to enlarge)` }));
   return li;
 }

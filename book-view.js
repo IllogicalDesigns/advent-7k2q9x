@@ -1,4 +1,11 @@
+import { openCube } from './cube-view.js';
+
 const $ = (id) => document.getElementById(id);
+const WIDGETS = { cube: (box) => { // a button that opens an interactive piece next to the text
+  const b = Object.assign(document.createElement('button'), { className: 'widget-btn', textContent: 'Open the cube' });
+  b.addEventListener('click', openCube);
+  box.appendChild(b);
+} };
 let sections = [], sec = 0, idx = 0, base = '';
 
 export function hideBook() { $('book-page').hidden = true; $('book-audio').pause(); }
@@ -60,6 +67,7 @@ function render() {
   const textBox = document.createElement('div');
   textBox.className = 'book-text';
   textBox.append(...nodes);
+  if (WIDGETS[p.widget]) WIDGETS[p.widget](textBox);
   const picBox = document.createElement('div');
   picBox.className = 'book-pic';
   picBox.append(...imgs);

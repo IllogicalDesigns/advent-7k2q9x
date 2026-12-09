@@ -266,7 +266,8 @@
       "Hello strangers, welcome to, or rather in, the planet Kubus. If you close the door behind you, you will find yourself inside a Cube. The only way to leave this planet is to solve the Cube by colour. To do this, you are only allowed to make two rotations of 90° each.",
       "Think about everything that rotates when you rotate a row or column of the cube.",
       "## Possible rotations:"
-     ]
+     ],
+     "widget": "cube"
     }
    ]
   }

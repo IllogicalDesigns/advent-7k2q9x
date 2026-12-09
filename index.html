@@ -99,6 +99,25 @@
   </div>
 </section>
 
+<section id="cube-page" class="panel" hidden>
+  <button class="close" id="cube-close" aria-label="Close the cube">✕</button>
+  <h2>The Cube of Kubus</h2>
+  <div id="cube-body">
+    <div id="cube-stage"><canvas id="cube-canvas"></canvas><div id="cube-face" aria-live="polite"></div></div>
+    <figure id="cube-door">
+      <div id="cube-room"><canvas id="room-canvas"></canvas></div>
+      <figcaption>Door 8, open: the cube is inside</figcaption>
+    </figure>
+  </div>
+  <div id="cube-bar">
+    <button id="cube-undo" disabled>Undo</button>
+    <button id="cube-mode">Mode: turn sides</button>
+    <button id="cube-reset">Start again</button>
+  </div>
+  <p id="cube-status"></p>
+  <p id="cube-hint">Drag on the cube to turn the row or column under your finger. Drag anywhere else to look around.</p>
+</section>
+
 <section id="decoder-page" class="panel" hidden>
   <button class="close" data-close>✕</button>
   <h2>Decoder table</h2>
