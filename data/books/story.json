@@ -1,275 +1,304 @@
 {
- "title": "Story book",
- "sections": [
-  {
-   "id": "intro",
-   "title": "Introduction",
-   "audio": "introduction/intro_narration.m4a",
-   "pages": [
+  "title": "Story book",
+  "sections": [
     {
-     "label": "Page 2",
-     "images": [
-      "introduction/page1.jpg"
-     ],
-     "text": [
-      "It's early December in a galaxy far, far away. After a long day at work, you are looking forward to a refreshing drink in your favourite watering hole. You enter the somewhat shabby space bar and make your way to the counter. You know the barman, a Houndian with an eye patch, quite well. “Can you make me a double Yuppi-Ta, Tom?” “Coming right up,” he replies and grabs a fresh glass.",
-      "You relax into your favourite spot at the counter and let your gaze wander across the dimly lit room. Like most evenings, the singing of the beautiful four-armed Ganymeja can be heard from the stage. The tables are full of the usual clientele, but also a few people you've never seen here before.",
-      "A pale lady with a narrow white hat sits in an alcove. She is completely engrossed in a game of dice. Strangely, she seems to be playing all alone. A rabbit in a spectacular coat is standing at the dartboard. With remarkable speed he sharpens a handful of carrots with his large front teeth and throws them one after the other at the dartboard – they all hit the bullseye, with no exception. A shaggy white giant comes to the bar and speaks to Tom in a language you don't understand – a kind of loud howl that is somewhat reminiscent of the call of a wounded animal. The barman seems to understand him. He bends down and pulls a roll of toilet paper from under the counter. Visibly relieved, the hairy giant pads through a swinging door to the back.",
-      "“Another star shake, please,” calls the customer to your right, a gaunt guy with a weathered face. If you had to guess, you'd say he's from Earth like you. The guy seems happy in his own company and not interested in talking.",
-      "“Tom, turn on the TV,” calls a rather slimy-looking Möbian from the back of the bar. “The pre-race commentary should have started by now!”."
-     ]
+      "id": "intro",
+      "title": "Introduction",
+      "audio": "introduction/intro_narration.m4a",
+      "pages": [
+        {
+          "label": "Page 2",
+          "images": [
+            "introduction/page1.jpg"
+          ],
+          "text": [
+            "It's early December in a galaxy far, far away. After a long day at work, you are looking forward to a refreshing drink in your favourite watering hole. You enter the somewhat shabby space bar and make your way to the counter. You know the barman, a Houndian with an eye patch, quite well. “Can you make me a double Yuppi-Ta, Tom?” “Coming right up,” he replies and grabs a fresh glass.",
+            "You relax into your favourite spot at the counter and let your gaze wander across the dimly lit room. Like most evenings, the singing of the beautiful four-armed Ganymeja can be heard from the stage. The tables are full of the usual clientele, but also a few people you've never seen here before.",
+            "A pale lady with a narrow white hat sits in an alcove. She is completely engrossed in a game of dice. Strangely, she seems to be playing all alone. A rabbit in a spectacular coat is standing at the dartboard. With remarkable speed he sharpens a handful of carrots with his large front teeth and throws them one after the other at the dartboard – they all hit the bullseye, with no exception. A shaggy white giant comes to the bar and speaks to Tom in a language you don't understand – a kind of loud howl that is somewhat reminiscent of the call of a wounded animal. The barman seems to understand him. He bends down and pulls a roll of toilet paper from under the counter. Visibly relieved, the hairy giant pads through a swinging door to the back.",
+            "“Another star shake, please,” calls the customer to your right, a gaunt guy with a weathered face. If you had to guess, you'd say he's from Earth like you. The guy seems happy in his own company and not interested in talking.",
+            "“Tom, turn on the TV,” calls a rather slimy-looking Möbian from the back of the bar. “The pre-race commentary should have started by now!”."
+          ]
+        },
+        {
+          "label": "Page 3",
+          "images": [
+            "introduction/page2.jpg"
+          ],
+          "text": [
+            "Good Heavens, yes, the race! You had completely forgotten it starts today. The entire cosmos has been talking about nothing else for weeks. Once again, the IMB, the Intergalactic Maritime Board, is organising the 24-day Le Monde race. If you remember correctly, it's some kind of big anniversary. This year the route will lead through large swathes of space.",
+            "Gunther presses the remote control. A commentator appears on a screen in the corner, standing on a still-empty runway and reporting excitedly. “... unprecedented interest in this major event that connects people from many different planets. The spectator seats on the route – at least on the parts of the route that are publicly known – have been sold out for months. We have heard that tickets are now being traded on the black market for the price of small planets.”",
+            "“I just don't understand the hype surrounding this thing”, you say to Tom and take a long sip of Yuppi-Ta. “Well,” replies the Houndian, “you have to admit, the prize for the winner is pretty spectacular this year. Think about how wonderful that would be! From now on they will be in charge of the annual Christmas celebrations for the whole galaxy!”",
+            "“But, in the end the same people always win”, you murmur and look over at your taciturn neighbour, whose gaze is transfixed on the screen. His face is completely motionless; it is impossible to guess his thoughts.",
+            "On the screen, the commentator is now interviewing the founders of the IMB, a blonde woman and a remarkably tall man. “We have heard,” says the commentator, “an intriguing fact some sections of the route are completely unknown to race participants. Is it true that the route will have to be figured out during the course of the race? Are you sure that will work?”"
+          ]
+        },
+        {
+          "label": "Page 4",
+          "images": [
+            "introduction/page3.jpg"
+          ],
+          "text": [
+            "“Oh, I'm quite confident about that,” the man replies cheerfully. “For years we have been impressed with how much enthusiasm and cleverness the race teams bring to our challenges. Of course, we have a few very special surprises planned for the anniversary – so no one should be complacent!” Nodding, the woman adds: “It certainly won't be child's play. But the long and the short of it is that the best racer will find the right path.” For a moment it looks like she winks conspiratorially into the camera as she says these words.",
+            "The commentator is now talking about how doggedly the candidates have prepared. Some would have left their home planets, quit their jobs and put their social lives on hold. “Well, they're all a little over-optimistic!” you say shortly. “You said it,” the gaunt man next to you replies. After a short pause he adds: “Do you have any plans for December?” You look at him in surprise. “No, why?” The stranger points his star shake towards the screen. “Because of the race. I could use a helping hand.”",
+            "You almost drop your Yuppi-Ta in astonishment. “YOU are taking part in this?” The man nods curtly and shoves a handful of Cassio nuts into his mouth. When he notices your astonished expression, he mutters just one word: “Christmas!” Then he looks at you calmly, as if taking part in the 24-day Le Monde race is the most natural thing in the world.",
+            "Perplexed, you try to understand what is happening here. “And you want me to ...” you stammer. “What would my duties be?” The man makes a vague gesture with his hand. “Whatever is required really ... reading maps, carrying out small repairs, making sandwiches, maybe cracking a joke now and then to keep me from falling asleep ...” “And what will you be doing?” you ask. “Well, I'll be flying the spaceship, what else?” he replies as if you are extremely slow-witted. Then he holds out his hand to you. “My name is Herr Brönn Zer Ferklausolinsky de Sneek,” he says, “but my friends call me Klaus!” “Very pleased to meet you, Klaus,” you reply, shaking his hand in surprise – which he seems to take as agreement."
+          ]
+        }
+      ]
     },
     {
-     "label": "Page 3",
-     "images": [
-      "introduction/page2.jpg"
-     ],
-     "text": [
-      "Good Heavens, yes, the race! You had completely forgotten it starts today. The entire cosmos has been talking about nothing else for weeks. Once again, the IMB, the Intergalactic Maritime Board, is organising the 24-day Le Monde race. If you remember correctly, it's some kind of big anniversary. This year the route will lead through large swathes of space.",
-      "Gunther presses the remote control. A commentator appears on a screen in the corner, standing on a still-empty runway and reporting excitedly. “... unprecedented interest in this major event that connects people from many different planets. The spectator seats on the route – at least on the parts of the route that are publicly known – have been sold out for months. We have heard that tickets are now being traded on the black market for the price of small planets.”",
-      "“I just don't understand the hype surrounding this thing”, you say to Tom and take a long sip of Yuppi-Ta. “Well,” replies the Houndian, “you have to admit, the prize for the winner is pretty spectacular this year. Think about how wonderful that would be! From now on they will be in charge of the annual Christmas celebrations for the whole galaxy!”",
-      "“But, in the end the same people always win”, you murmur and look over at your taciturn neighbour, whose gaze is transfixed on the screen. His face is completely motionless; it is impossible to guess his thoughts.",
-      "On the screen, the commentator is now interviewing the founders of the IMB, a blonde woman and a remarkably tall man. “We have heard,” says the commentator, “an intriguing fact some sections of the route are completely unknown to race participants. Is it true that the route will have to be figured out during the course of the race? Are you sure that will work?”"
-     ]
+      "id": "dec-01",
+      "title": "1st of December",
+      "audio": "dec-01/dec_1_narration.m4a",
+      "pages": [
+        {
+          "images": [
+            "dec-01/page1.jpg"
+          ],
+          "text": [
+            "As you step out of the bar, you're almost run over by a turbo sleigh. Startled, you take a step back and see the same rabbit in the driver's seat who had just ruined the dartboard inside. He races away, his ears flapping in the wind. “I wonder if he is taking part in the race too,” you mutter to yourself in a low voice. “Sure he is,” someone says next to you. It's the shaggy white giant from the bar who obviously also speaks your language. “We're all taking part,” he adds, “the rabbit, me and her too!” He points with his hairy paw over to the pale lady who is boarding a kind of futuristic white hot air balloon. The shaggy creature climbs into his craft, which looks like he built it himself out of spare parts he found at home. It mostly resembles a rusty boiler! “By the way, I'm the Yeti,” he says in a friendly voice. “I'll see you at the finish – if you make it there, that is.” He steps on the accelerator and his steam-powered boiler rattles into motion. Now you're curious to see Klaus' vehicle. You frown and look around the parking lot, where there are many waiting vehicles. How are you supposed to know which one is his?",
+            "You go back to the bar and shout in the hallway in front of the toilets: “Klaus! Are you nearly done?” “I'll be here a little while!” comes the answer from inside. “What does your spaceship look like?” you call again. “Oh, funny story,” he replies. “Until half an hour ago I didn't have a spaceship. But then a used spacecraft dealer came into the bar. He bought me a star shake and offered me a vehicle. Of course I jumped at it straight away – the race is imminent. I have no idea what the thing looks like though, sold as described was the deal. But it was such a bargain! Of course I wrote down which one I bought. The details are on the dealer's business card, it should still be on the counter. Maybe it's not entirely legible, the star shake was in the way ... sorry!”",
+            "Sighing, you make your way back to the bar to look for Klaus' notes.",
+            "Please turn the page. Now open door 1!",
+            "Behind you will find: 2 riddle cards A1/A2, 1 strange item ‘coaster’"
+          ]
+        },
+        {
+          "images": [
+            "dec-01/page2.jpg"
+          ]
+        }
+      ]
     },
     {
-     "label": "Page 4",
-     "images": [
-      "introduction/page3.jpg"
-     ],
-     "text": [
-      "“Oh, I'm quite confident about that,” the man replies cheerfully. “For years we have been impressed with how much enthusiasm and cleverness the race teams bring to our challenges. Of course, we have a few very special surprises planned for the anniversary – so no one should be complacent!” Nodding, the woman adds: “It certainly won't be child's play. But the long and the short of it is that the best racer will find the right path.” For a moment it looks like she winks conspiratorially into the camera as she says these words.",
-      "The commentator is now talking about how doggedly the candidates have prepared. Some would have left their home planets, quit their jobs and put their social lives on hold. “Well, they're all a little over-optimistic!” you say shortly. “You said it,” the gaunt man next to you replies. After a short pause he adds: “Do you have any plans for December?” You look at him in surprise. “No, why?” The stranger points his star shake towards the screen. “Because of the race. I could use a helping hand.”",
-      "You almost drop your Yuppi-Ta in astonishment. “YOU are taking part in this?” The man nods curtly and shoves a handful of Cassio nuts into his mouth. When he notices your astonished expression, he mutters just one word: “Christmas!” Then he looks at you calmly, as if taking part in the 24-day Le Monde race is the most natural thing in the world.",
-      "Perplexed, you try to understand what is happening here. “And you want me to ...” you stammer. “What would my duties be?” The man makes a vague gesture with his hand. “Whatever is required really ... reading maps, carrying out small repairs, making sandwiches, maybe cracking a joke now and then to keep me from falling asleep ...” “And what will you be doing?” you ask. “Well, I'll be flying the spaceship, what else?” he replies as if you are extremely slow-witted. Then he holds out his hand to you. “My name is Herr Brönn Zer Ferklausolinsky de Sneek,” he says, “but my friends call me Klaus!” “Very pleased to meet you, Klaus,” you reply, shaking his hand in surprise – which he seems to take as agreement."
-     ]
+      "id": "dec-02",
+      "title": "2nd of December",
+      "audio": "dec-02/dec_2_narration.m4a",
+      "pages": [
+        {
+          "images": [
+            "dec-02/page1.jpg"
+          ],
+          "text": [
+            "Oh great! It's no wonder that Klaus got his vehicle at a bargain price – the thing clearly has issues!",
+            "You think enviously of the streamlined sleigh on which the rabbit zoomed away. Ah well, no point dwelling on it, that will only make things worse!",
+            "Where is Klaus now? If he takes much longer, the others will have finished before your pilot even gets behind the wheel. You return to the toilets and this time you bang on the door loudly. “Klaus!” you shout angrily, “Get a move on!”",
+            "“Relax,” Klaus calls from inside, “I ate two bowls of pea soup earlier, and it's in your own interest that I finish things here in peace. Why don't you start the engine? The dealer said it takes a while to warm up anyway. Oh, and he wasn't quite sure which key was the right one, so he just left a few in the cockpit. One of them should fit.”",
+            "You're about to leave when Klaus calls after you: “The dealer said he left a note somewhere with a reminder. You'll be fine.”",
+            "“If you say so,” you think, shaking your head. You make your way back to the spaceship and climb into the cockpit.",
+            "Please turn the page. Now open door 2!",
+            "Behind you will find: 1 riddle card B1, 5 strange items ‘keys’"
+          ]
+        },
+        {
+          "images": [
+            "dec-02/page2.jpg"
+          ]
+        }
+      ]
+    },
+    {
+      "id": "dec-03",
+      "title": "3rd of December",
+      "audio": "dec-03/dec_3_narration.m4a",
+      "pages": [
+        {
+          "images": [
+            "dec-03/page1.jpg"
+          ],
+          "text": [
+            "The engine has been warming up and rattling worryingly for a good 15 minutes, when finally Klaus comes out of the bar! He carries some large bags, which he hands to you to put into the spaceship.",
+            "“Here, Tom has prepared provisions for our journey. Nice of him, right?”",
+            "Klaus settles into the driver's seat and instructs you to climb into the area behind it. It is relatively cramped and seems to be a machine room and a lounge room in one. Not exactly comfortable.",
+            "Klaus steers the spaceship to the starting line and you look over his shoulder through the windshield. As expected, you're so late that the launch pad is already pretty empty. The others have flown off and are slowly disappearing into the distance. Due to the turbulence caused by the crafts, the starting flag has become detached from the mast and is drifting away in the wind.",
+            "Please turn the page. Now open door 3!",
+            "Behind you will find: 2 riddle cards C1/C2, 1 strange item ‘handkerchief’"
+          ]
+        },
+        {
+          "images": [
+            "dec-03/page2.jpg"
+          ]
+        }
+      ]
+    },
+    {
+      "id": "dec-04",
+      "title": "4th of December",
+      "audio": "dec-04/dec_4_narration.m4a",
+      "pages": [
+        {
+          "images": [
+            "dec-04/page1.jpg"
+          ],
+          "text": [
+            "Your racer rattles slowly through space. You are travelling so slowly that the field of spaceships in front of you can no longer be seen. But Klaus doesn’t let this bother him. He is currently rummaging through Tom’s bags. “Snack?” he asks, holding out a meatball.",
+            "“No, thank you,” you answer and after a short pause you add: “Klaus, is this really the right time to be eating? Shouldn’t we try to catch up with the others as quickly as possible?”",
+            "“You’re funny,” Klaus replies and bites into the meatball with relish. “I don’t even know which direction we have to go! Before we can catch up with anyone, you have to find out the route.”",
+            "“ME?” you ask, dumbfounded. “Of course,” Klaus replies, smacking his lips. “What do you think I hired you for? The race management gave me a few old star maps when I registered. Apparently possible travel routes are marked on them. Have a look and see if you can find anything useful.”",
+            "You look around the machine/lounge/navigation/bit-of-everything room in search of the maps mentioned. How are you supposed to know where to fly to? Which route are you supposed to take?",
+            "You stop in your tracks. Didn’t the TV reporter ask exactly this question during the preliminary report? And how did the founder of the IMB answer? Yes, that’s right: The LONG and the SHORT of it is that the best racer would find the right path. Was that a hint?",
+            "Please turn the page. Now open door 4!",
+            "Behind you will find: 1 riddle card D1"
+          ]
+        },
+        {
+          "images": [
+            "dec-04/page2.jpg"
+          ]
+        }
+      ]
+    },
+    {
+      "id": "dec-05",
+      "title": "5th of December",
+      "audio": "dec-05/dec_5_narration.m4a",
+      "pages": [
+        {
+          "images": [
+            "dec-05/page1.jpg"
+          ],
+          "text": [
+            "Okay, so you’ve figured out the right direction. But that doesn’t solve the problem that the other teams are way, way ahead of you. You wonder if there is a shortcut you could use. You would have to ask local people about this.",
+            "“Klaus,” you call to your pilot in the cockpit, who is now eating Tom’s potato salad, “head to the planet over there. I want to ask the residents if they know a shortcut!”",
+            "A little later you land on a very barren planet. Sand and rocks as far as the eye can see. Suddenly, you spot little green figures waving happily at you. Funny, you think to yourself, on Earth people always talk about little green men in space. They actually seem to exist here. But wait, there are also yellow ones ... and red ones ... and purple ones ... Wow, there are loads of them. They stream towards the spaceship making strange sounds. This is a language you’ve never heard before.",
+            "“This planet is called Murmelor,” says Klaus. “Do you speak Murmelorian? No, me neither! If you want to talk to them, you’ll have to learn their language first!”",
+            "Please turn the page. Now open door 5!",
+            "Behind you will find: 1 riddle card E1"
+          ]
+        },
+        {
+          "images": [
+            "dec-05/page2.jpg"
+          ]
+        }
+      ]
+    },
+    {
+      "id": "dec-06",
+      "title": "6th of December",
+      "audio": "dec-06/dec_6_narration.m4a",
+      "pages": [
+        {
+          "images": [
+            "dec-06/page1.jpg"
+          ],
+          "text": [
+            "Foreign languages are so important! The Murmelorian gave you a really helpful tip. You can shorten the race track via the planet Amikeco.",
+            "“That is the candy planet,” says Klaus happily, “the perfect place for a little stopover!”",
+            "A short time later he lands the spaceship and jumps out. You follow him and can hardly believe your eyes. EVERYTHING here is made of sweets! Gingerbread rocks, chocolate streams, lollipop trees – it’s all there. A soda UFO roars past to harvest fizzy drops from the air. What a sweet idyll. Unsurprisingly, Klaus immediately starts eating his way through the undergrowth.",
+            "“Klaus!” you say disapprovingly. “This is supposed to be a quick stop! If we stay here any longer, we won’t have gained any advantage. The shortcut will have been wasted.”",
+            "“Calm down,” says Klaus, still munching. “I just need a little energy kick and then I can continue!”",
+            "“How much more energy? You’ve already stuffed yourself with tons of sweets!”",
+            "“Yes, yes, but I’ve not found the right thing yet ... The last time I was on Amikeco, I ate some really great nuts – real power boosters. When I eat those, I’ll be bursting with energy. You’ll hardly recognise me. Come on, help me find the nuts and I promise we will get going!”",
+            "Icing numbers you have found so use them if you’re able to cover nuts that lie around somewhere on the table. If you do as you are bidden you will find the code once hidden.",
+            "Now open door 6!",
+            "Behind you will find: 4 riddle cards F1-F4"
+          ]
+        },
+        {
+          "images": [
+            "dec-06/page2.jpg"
+          ]
+        }
+      ]
+    },
+    {
+      "id": "dec-07",
+      "title": "7th of December",
+      "audio": "dec-07/dec_7_narration.m4a",
+      "pages": [
+        {
+          "images": [
+            "dec-07/page1.jpg"
+          ],
+          "text": [
+            "Finally Klaus is back in the cockpit and has the control lever in his hand. However, he doesn’t seem as energetic as he said he would be ... in fact he seems to be a bit sleepy after his candy high on Amikeco.",
+            "“Did the Murmelorian actually tell you where to go after Amikeco?” he asks, yawning.",
+            "“You’re asking me that? Seriously? I thought YOU had sorted that out with him!” you exclaim, stunned. You can’t believe it ... are you just floating around lost in space again?",
+            "“Do you know what my wise aunt Galaktika from the distant star Andromeda always does in such situations?” asks Klaus from the cockpit.",
+            "“No, what?”",
+            "“She reads tarot cards!” Klaus replies. “Tarot cards provide guidance when you don’t know what to do next.” And with these words he points to a worn package on one of the shelves.",
+            "You grab the package and open it. “The cards look strange, Klaus.” “They will do, that’s Galaktika’s personal deck. I always have it with me when I travel just to be on the safe side,” he calls out without turning around. “By the way, there should be instructions included.”",
+            "Still sceptical, you pull a crumpled leaflet out of the box and study it.",
+            "“Now get going,” Klaus tells you. “In the meantime, I’m going to have a little restorative nap in the hammock until you’re done. Hey, don’t worry. I have faith in you! Give it a go! But remember, you also have to believe in it, otherwise it won’t work!”",
+            "Please turn the page. Now open door 7!",
+            "Behind you will find: 9 riddle cards G1-G9"
+          ]
+        },
+        {
+          "images": [
+            "dec-07/page2.jpg"
+          ],
+          "text": [
+            "## Laying Your Tarot Cards",
+            "Do you see the Roman numerals? Take the cards with the numbers III, V and VII and place them face up in front of you from left to right.",
+            "Now put the VI on the III, then the IX on the VI. Next place the I on the V, then the VIII on the I. Finally, place the II on the VII, then the IV on the II. Take a deep breath. Now place the three stacks face up on top of each other and turn the entire deck over. Next you will decide whether to cut the deck three, five or seven times.",
+            "Don't know how to cut the deck? It's simple: Take an arbitrary number of cards from the top of the deck and put them aside together without turning them over. Then place the remainder of the deck on top of the cards you just set aside. Repeat this process three, five or seven times. Breathe. Feel the energy!",
+            "Once you're done, deal the cards again into three stacks of three, this time face down(!). Distribute the cards in the following pattern: Left, Centre, Right – Left, Centre, Right – Left, Centre, Right. Reveal the three stacks and look at each one. Choose a stack that contains no royalty."
+          ]
+        }
+      ]
+    },
+    {
+      "id": "dec-08",
+      "title": "8th of December",
+      "audio": "dec-08/dec_8_narration.m4a",
+      "pages": [
+        {
+          "images": [
+            "dec-08/page1.jpg"
+          ],
+          "text": [
+            "You have to hand it to Klaus: The tarot cards idea wasn’t that bad. The path they have shown you feels right. Additionally, you are now finally travelling at a decent speed. At quite a speed, in fact, and you seem to be getting faster with every second. “What’s with the superspeed, Klaus?” you shout.",
+            "“It’s not me,” he calls back, and his usual equanimity has vanished. “I’m not in control! Something is pulling us in!”",
+            "He’s right! The pull gets stronger and stronger, and then you discover the planet from which the attraction originates. Is that ... that looks like a ... “Oh no! This is Kubus, the Cube planet”, Klaus shouts in horror. “It’s super strong! It absorbs everything that comes into its orbit.”",
+            "Klaus appears to be right. Just a fraction of a second later, Kubus swallows you whole. You are starting to get fed up with this. The onboard communicator starts humming, flickering and messages begin to appear ...",
+            "Please turn the page. Now open door 8!",
+            "Behind you will find: 1 riddle card H1"
+          ]
+        },
+        {
+          "images": [
+            "dec-08/page2.jpg"
+          ],
+          "text": [
+            "Hello strangers, welcome to, or rather in, the planet Kubus. If you close the door behind you, you will find yourself inside a Cube. The only way to leave this planet is to solve the Cube by colour. To do this, you are only allowed to make two rotations of 90° each.",
+            "Think about everything that rotates when you rotate a row or column of the cube.",
+            "## Possible rotations:"
+          ],
+          "widget": "cube"
+        }
+      ]
+    },
+    {
+      "id": "dec-09",
+      "title": "9th of December",
+      "audio": "dec-09/dec_9_narration.m4a",
+      "pages": [
+        {
+          "images": [
+            "dec-09/page1.jpg"
+          ],
+          "text": [
+            "We did it! “The cube has fallen,” you cheer as Klaus confidently steers your spaceship out of the Kubus. This last stop definitely had its tricky moments, but it did make you feel really nostalgic ...",
+            "... Nostalgia from which you are abruptly torn when Klaus jerks the control stick to the left. Then right. Then to the left again. You are roughly thrown from side to side. “Klaus, what on Earth are you doing?”",
+            "“Trying to get out of the way! Just look out the windshield!”",
+            "You look, and immediately understand the reason for the rapid flight manoeuvres. A hail of meteoroids rains down on you. Help!",
+            "“The race management’s idea of safety leaves a lot to be desired,” complains Klaus through gritted teeth. “I am NOT happy about this!”",
+            "“You had better tell me how we can get out of here alive,” you reply with barely suppressed panic in your voice. “We need an emergency plan, Klaus!”",
+            "“I have one,” Klaus calls from the front. “We have to tap into the surveillance satellites! If we know the trajectories of the meteoroids, we can plan a way out of here. Until then, I’ll find cover.” With these words, Klaus skillfully steers the craft into the slipstream of a particularly large meteoroid.",
+            "“We should be safe here for the moment until we can calculate an escape route. In the meantime, record the positions of the meteoroids on this map. “You should be able to place them precisely using the photos from the four surveillance satellites.”",
+            "Please turn the page. Now open door 9!",
+            "Behind you will find: 6 riddle cards i1-i6, 9 strange items ‘meteoroids’"
+          ]
+        },
+        {
+          "images": [
+            "dec-09/page2.jpg"
+          ]
+        }
+      ]
     }
-   ]
-  },
-  {
-   "id": "dec-01",
-   "title": "1st of December",
-   "audio": "dec-01/dec_1_narration.m4a",
-   "pages": [
-    {
-     "images": [
-      "dec-01/page1.jpg"
-     ],
-     "text": [
-      "As you step out of the bar, you're almost run over by a turbo sleigh. Startled, you take a step back and see the same rabbit in the driver's seat who had just ruined the dartboard inside. He races away, his ears flapping in the wind. “I wonder if he is taking part in the race too,” you mutter to yourself in a low voice. “Sure he is,” someone says next to you. It's the shaggy white giant from the bar who obviously also speaks your language. “We're all taking part,” he adds, “the rabbit, me and her too!” He points with his hairy paw over to the pale lady who is boarding a kind of futuristic white hot air balloon. The shaggy creature climbs into his craft, which looks like he built it himself out of spare parts he found at home. It mostly resembles a rusty boiler! “By the way, I'm the Yeti,” he says in a friendly voice. “I'll see you at the finish – if you make it there, that is.” He steps on the accelerator and his steam-powered boiler rattles into motion. Now you're curious to see Klaus' vehicle. You frown and look around the parking lot, where there are many waiting vehicles. How are you supposed to know which one is his?",
-      "You go back to the bar and shout in the hallway in front of the toilets: “Klaus! Are you nearly done?” “I'll be here a little while!” comes the answer from inside. “What does your spaceship look like?” you call again. “Oh, funny story,” he replies. “Until half an hour ago I didn't have a spaceship. But then a used spacecraft dealer came into the bar. He bought me a star shake and offered me a vehicle. Of course I jumped at it straight away – the race is imminent. I have no idea what the thing looks like though, sold as described was the deal. But it was such a bargain! Of course I wrote down which one I bought. The details are on the dealer's business card, it should still be on the counter. Maybe it's not entirely legible, the star shake was in the way ... sorry!”",
-      "Sighing, you make your way back to the bar to look for Klaus' notes.",
-      "Please turn the page. Now open door 1!",
-      "Behind you will find: 2 riddle cards A1/A2, 1 strange item ‘coaster’"
-     ]
-    },
-    {
-     "images": [
-      "dec-01/page2.jpg"
-     ]
-    }
-   ]
-  },
-  {
-   "id": "dec-02",
-   "title": "2nd of December",
-   "audio": "dec-02/dec_2_narration.m4a",
-   "pages": [
-    {
-     "images": [
-      "dec-02/page1.jpg"
-     ],
-     "text": [
-      "Oh great! It's no wonder that Klaus got his vehicle at a bargain price – the thing clearly has issues!",
-      "You think enviously of the streamlined sleigh on which the rabbit zoomed away. Ah well, no point dwelling on it, that will only make things worse!",
-      "Where is Klaus now? If he takes much longer, the others will have finished before your pilot even gets behind the wheel. You return to the toilets and this time you bang on the door loudly. “Klaus!” you shout angrily, “Get a move on!”",
-      "“Relax,” Klaus calls from inside, “I ate two bowls of pea soup earlier, and it's in your own interest that I finish things here in peace. Why don't you start the engine? The dealer said it takes a while to warm up anyway. Oh, and he wasn't quite sure which key was the right one, so he just left a few in the cockpit. One of them should fit.”",
-      "You're about to leave when Klaus calls after you: “The dealer said he left a note somewhere with a reminder. You'll be fine.”",
-      "“If you say so,” you think, shaking your head. You make your way back to the spaceship and climb into the cockpit.",
-      "Please turn the page. Now open door 2!",
-      "Behind you will find: 1 riddle card B1, 5 strange items ‘keys’"
-     ]
-    },
-    {
-     "images": [
-      "dec-02/page2.jpg"
-     ]
-    }
-   ]
-  },
-  {
-   "id": "dec-03",
-   "title": "3rd of December",
-   "audio": "dec-03/dec_3_narration.m4a",
-   "pages": [
-    {
-     "images": [
-      "dec-03/page1.jpg"
-     ],
-     "text": [
-      "The engine has been warming up and rattling worryingly for a good 15 minutes, when finally Klaus comes out of the bar! He carries some large bags, which he hands to you to put into the spaceship.",
-      "“Here, Tom has prepared provisions for our journey. Nice of him, right?”",
-      "Klaus settles into the driver's seat and instructs you to climb into the area behind it. It is relatively cramped and seems to be a machine room and a lounge room in one. Not exactly comfortable.",
-      "Klaus steers the spaceship to the starting line and you look over his shoulder through the windshield. As expected, you're so late that the launch pad is already pretty empty. The others have flown off and are slowly disappearing into the distance. Due to the turbulence caused by the crafts, the starting flag has become detached from the mast and is drifting away in the wind.",
-      "Please turn the page. Now open door 3!",
-      "Behind you will find: 2 riddle cards C1/C2, 1 strange item ‘handkerchief’"
-     ]
-    },
-    {
-     "images": [
-      "dec-03/page2.jpg"
-     ]
-    }
-   ]
-  },
-  {
-   "id": "dec-04",
-   "title": "4th of December",
-   "audio": "dec-04/dec_4_narration.m4a",
-   "pages": [
-    {
-     "images": [
-      "dec-04/page1.jpg"
-     ],
-     "text": [
-      "Your racer rattles slowly through space. You are travelling so slowly that the field of spaceships in front of you can no longer be seen. But Klaus doesn’t let this bother him. He is currently rummaging through Tom’s bags. “Snack?” he asks, holding out a meatball.",
-      "“No, thank you,” you answer and after a short pause you add: “Klaus, is this really the right time to be eating? Shouldn’t we try to catch up with the others as quickly as possible?”",
-      "“You’re funny,” Klaus replies and bites into the meatball with relish. “I don’t even know which direction we have to go! Before we can catch up with anyone, you have to find out the route.”",
-      "“ME?” you ask, dumbfounded. “Of course,” Klaus replies, smacking his lips. “What do you think I hired you for? The race management gave me a few old star maps when I registered. Apparently possible travel routes are marked on them. Have a look and see if you can find anything useful.”",
-      "You look around the machine/lounge/navigation/bit-of-everything room in search of the maps mentioned. How are you supposed to know where to fly to? Which route are you supposed to take?",
-      "You stop in your tracks. Didn’t the TV reporter ask exactly this question during the preliminary report? And how did the founder of the IMB answer? Yes, that’s right: The LONG and the SHORT of it is that the best racer would find the right path. Was that a hint?",
-      "Please turn the page. Now open door 4!",
-      "Behind you will find: 1 riddle card D1"
-     ]
-    },
-    {
-     "images": [
-      "dec-04/page2.jpg"
-     ]
-    }
-   ]
-  },
-  {
-   "id": "dec-05",
-   "title": "5th of December",
-   "audio": "dec-05/dec_5_narration.m4a",
-   "pages": [
-    {
-     "images": [
-      "dec-05/page1.jpg"
-     ],
-     "text": [
-      "Okay, so you’ve figured out the right direction. But that doesn’t solve the problem that the other teams are way, way ahead of you. You wonder if there is a shortcut you could use. You would have to ask local people about this.",
-      "“Klaus,” you call to your pilot in the cockpit, who is now eating Tom’s potato salad, “head to the planet over there. I want to ask the residents if they know a shortcut!”",
-      "A little later you land on a very barren planet. Sand and rocks as far as the eye can see. Suddenly, you spot little green figures waving happily at you. Funny, you think to yourself, on Earth people always talk about little green men in space. They actually seem to exist here. But wait, there are also yellow ones ... and red ones ... and purple ones ... Wow, there are loads of them. They stream towards the spaceship making strange sounds. This is a language you’ve never heard before.",
-      "“This planet is called Murmelor,” says Klaus. “Do you speak Murmelorian? No, me neither! If you want to talk to them, you’ll have to learn their language first!”",
-      "Please turn the page. Now open door 5!",
-      "Behind you will find: 1 riddle card E1"
-     ]
-    },
-    {
-     "images": [
-      "dec-05/page2.jpg"
-     ]
-    }
-   ]
-  },
-  {
-   "id": "dec-06",
-   "title": "6th of December",
-   "audio": "dec-06/dec_6_narration.m4a",
-   "pages": [
-    {
-     "images": [
-      "dec-06/page1.jpg"
-     ],
-     "text": [
-      "Foreign languages are so important! The Murmelorian gave you a really helpful tip. You can shorten the race track via the planet Amikeco.",
-      "“That is the candy planet,” says Klaus happily, “the perfect place for a little stopover!”",
-      "A short time later he lands the spaceship and jumps out. You follow him and can hardly believe your eyes. EVERYTHING here is made of sweets! Gingerbread rocks, chocolate streams, lollipop trees – it’s all there. A soda UFO roars past to harvest fizzy drops from the air. What a sweet idyll. Unsurprisingly, Klaus immediately starts eating his way through the undergrowth.",
-      "“Klaus!” you say disapprovingly. “This is supposed to be a quick stop! If we stay here any longer, we won’t have gained any advantage. The shortcut will have been wasted.”",
-      "“Calm down,” says Klaus, still munching. “I just need a little energy kick and then I can continue!”",
-      "“How much more energy? You’ve already stuffed yourself with tons of sweets!”",
-      "“Yes, yes, but I’ve not found the right thing yet ... The last time I was on Amikeco, I ate some really great nuts – real power boosters. When I eat those, I’ll be bursting with energy. You’ll hardly recognise me. Come on, help me find the nuts and I promise we will get going!”",
-      "Icing numbers you have found so use them if you’re able to cover nuts that lie around somewhere on the table. If you do as you are bidden you will find the code once hidden.",
-      "Now open door 6!",
-      "Behind you will find: 4 riddle cards F1-F4"
-     ]
-    },
-    {
-     "images": [
-      "dec-06/page2.jpg"
-     ]
-    }
-   ]
-  },
-  {
-   "id": "dec-07",
-   "title": "7th of December",
-   "audio": "dec-07/dec_7_narration.m4a",
-   "pages": [
-    {
-     "images": [
-      "dec-07/page1.jpg"
-     ],
-     "text": [
-      "Finally Klaus is back in the cockpit and has the control lever in his hand. However, he doesn’t seem as energetic as he said he would be ... in fact he seems to be a bit sleepy after his candy high on Amikeco.",
-      "“Did the Murmelorian actually tell you where to go after Amikeco?” he asks, yawning.",
-      "“You’re asking me that? Seriously? I thought YOU had sorted that out with him!” you exclaim, stunned. You can’t believe it ... are you just floating around lost in space again?",
-      "“Do you know what my wise aunt Galaktika from the distant star Andromeda always does in such situations?” asks Klaus from the cockpit.",
-      "“No, what?”",
-      "“She reads tarot cards!” Klaus replies. “Tarot cards provide guidance when you don’t know what to do next.” And with these words he points to a worn package on one of the shelves.",
-      "You grab the package and open it. “The cards look strange, Klaus.” “They will do, that’s Galaktika’s personal deck. I always have it with me when I travel just to be on the safe side,” he calls out without turning around. “By the way, there should be instructions included.”",
-      "Still sceptical, you pull a crumpled leaflet out of the box and study it.",
-      "“Now get going,” Klaus tells you. “In the meantime, I’m going to have a little restorative nap in the hammock until you’re done. Hey, don’t worry. I have faith in you! Give it a go! But remember, you also have to believe in it, otherwise it won’t work!”",
-      "Please turn the page. Now open door 7!",
-      "Behind you will find: 9 riddle cards G1-G9"
-     ]
-    },
-    {
-     "images": [
-      "dec-07/page2.jpg"
-     ],
-     "text": [
-      "## Laying Your Tarot Cards",
-      "Do you see the Roman numerals? Take the cards with the numbers III, V and VII and place them face up in front of you from left to right.",
-      "Now put the VI on the III, then the IX on the VI. Next place the I on the V, then the VIII on the I. Finally, place the II on the VII, then the IV on the II. Take a deep breath. Now place the three stacks face up on top of each other and turn the entire deck over. Next you will decide whether to cut the deck three, five or seven times.",
-      "Don't know how to cut the deck? It's simple: Take an arbitrary number of cards from the top of the deck and put them aside together without turning them over. Then place the remainder of the deck on top of the cards you just set aside. Repeat this process three, five or seven times. Breathe. Feel the energy!",
-      "Once you're done, deal the cards again into three stacks of three, this time face down(!). Distribute the cards in the following pattern: Left, Centre, Right – Left, Centre, Right – Left, Centre, Right. Reveal the three stacks and look at each one. Choose a stack that contains no royalty."
-     ]
-    }
-   ]
-  },
-  {
-   "id": "dec-08",
-   "title": "8th of December",
-   "audio": "dec-08/dec_8_narration.m4a",
-   "pages": [
-    {
-     "images": [
-      "dec-08/page1.jpg"
-     ],
-     "text": [
-      "You have to hand it to Klaus: The tarot cards idea wasn’t that bad. The path they have shown you feels right. Additionally, you are now finally travelling at a decent speed. At quite a speed, in fact, and you seem to be getting faster with every second. “What’s with the superspeed, Klaus?” you shout.",
-      "“It’s not me,” he calls back, and his usual equanimity has vanished. “I’m not in control! Something is pulling us in!”",
-      "He’s right! The pull gets stronger and stronger, and then you discover the planet from which the attraction originates. Is that ... that looks like a ... “Oh no! This is Kubus, the Cube planet”, Klaus shouts in horror. “It’s super strong! It absorbs everything that comes into its orbit.”",
-      "Klaus appears to be right. Just a fraction of a second later, Kubus swallows you whole. You are starting to get fed up with this. The onboard communicator starts humming, flickering and messages begin to appear ...",
-      "Please turn the page. Now open door 8!",
-      "Behind you will find: 1 riddle card H1"
-     ]
-    },
-    {
-     "images": [
-      "dec-08/page2.jpg"
-     ],
-     "text": [
-      "Hello strangers, welcome to, or rather in, the planet Kubus. If you close the door behind you, you will find yourself inside a Cube. The only way to leave this planet is to solve the Cube by colour. To do this, you are only allowed to make two rotations of 90° each.",
-      "Think about everything that rotates when you rotate a row or column of the cube.",
-      "## Possible rotations:"
-     ],
-     "widget": "cube"
-    }
-   ]
-  }
- ]
+  ]
 }

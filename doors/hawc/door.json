@@ -1,0 +1,92 @@
+{
+  "title": "Door 9",
+  "text": [
+    "This is placeholder content for the ninth door."
+  ],
+  "images": [],
+  "model": null,
+  "interact": false,
+  "items": [
+    {
+      "name": "Riddle card i1",
+      "front": "i1_front.jpg",
+      "back": "i1_back.jpg"
+    },
+    {
+      "name": "Riddle card i2",
+      "front": "i2_front.jpg",
+      "back": "i2_back.jpg"
+    },
+    {
+      "name": "Riddle card i3",
+      "front": "i3_front.jpg",
+      "back": "i3_back.jpg"
+    },
+    {
+      "name": "Riddle card i4",
+      "front": "i4_front.jpg",
+      "back": "i4_back.jpg"
+    },
+    {
+      "name": "Riddle card i5",
+      "front": "i5_front.jpg",
+      "back": "i5_back.jpg"
+    },
+    {
+      "name": "Riddle card i6",
+      "front": "i6_front.jpg",
+      "back": "i6_back.jpg"
+    },
+    {
+      "name": "Strange item: meteoroid 1",
+      "front": "meteoroid1.png",
+      "tableSize": 0.5
+    },
+    {
+      "name": "Strange item: meteoroid 2",
+      "front": "meteoroid2.png",
+      "tableSize": 0.5
+    },
+    {
+      "name": "Strange item: meteoroid 3",
+      "front": "meteoroid3.png",
+      "tableSize": 0.5
+    },
+    {
+      "name": "Strange item: meteoroid 4",
+      "front": "meteoroid4.png",
+      "tableSize": 0.5
+    },
+    {
+      "name": "Strange item: meteoroid 5",
+      "front": "meteoroid5.png",
+      "tableSize": 0.5
+    },
+    {
+      "name": "Strange item: meteoroid 6",
+      "front": "meteoroid6.png",
+      "tableSize": 0.5
+    },
+    {
+      "name": "Strange item: meteoroid 7",
+      "front": "meteoroid7.png",
+      "tableSize": 0.5
+    },
+    {
+      "name": "Strange item: meteoroid 8",
+      "front": "meteoroid8.png",
+      "tableSize": 0.5
+    },
+    {
+      "name": "Strange item: meteoroid 9",
+      "front": "meteoroid9.png",
+      "tableSize": 0.5
+    }
+  ],
+  "day": "December 9th",
+  "dayNum": 9,
+  "story": {
+    "id": "dec-09",
+    "title": "9th of December"
+  }
+}
