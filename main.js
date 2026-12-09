@@ -265,6 +265,7 @@ async function enterRoom(id) {
   camera.position.set(0.45, 0.1, 3.9); controls.target.set(0.45, 0, 0); controls.update();
   $('btn-found').hidden = false;
   $('btn-story').hidden = !unlocked.get(id)?.story; // link to this door's chapter in the Story book
+  $('btn-cube').hidden = !(unlocked.get(id)?.items || []).some((it) => it.widget === 'cube'); // door 8's room is a cube you can turn
   if (!hasSeen(id)) { // first time: the flap swings open, then show what was behind the door
     room.shut();
     setTimeout(() => { if (currentRoomId === id) room.open(); }, 500);
@@ -319,11 +320,12 @@ function showFound(id) {
 function hideFound() { $('found').hidden = true; }
 $('found-ok').addEventListener('click', hideFound);
 $('btn-found').addEventListener('click', () => { if (currentRoomId) showFound(currentRoomId); });
+$('btn-cube').addEventListener('click', openCube);
 $('btn-story').addEventListener('click', () => { const st = currentRoomId && unlocked.get(currentRoomId)?.story; if (st) location.hash = `/book/story/${st.id}`; });
 function exitRoom() {
   if (mode !== 'room') return;
   mode = 'box'; activeScene = scene; currentRoom = null; currentRoomId = null;
-  hideFound(); $('btn-found').hidden = true; $('btn-story').hidden = true;
+  hideFound(); $('btn-found').hidden = true; $('btn-story').hidden = true; $('btn-cube').hidden = true;
   controls.enablePan = false; controls.minDistance = boxR * 0.4; controls.maxDistance = boxR * 5;
   camera.position.copy(boxView.pos); controls.target.copy(boxView.target);
 }
