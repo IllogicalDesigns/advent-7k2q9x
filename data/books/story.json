@@ -299,6 +299,32 @@
           ]
         }
       ]
+    },
+    {
+      "id": "dec-10",
+      "title": "10th of December",
+      "audio": "dec-10/dec_10_narration.m4a",
+      "pages": [
+        {
+          "images": [
+            "dec-10/page1.jpg"
+          ],
+          "text": [
+            "Oh my goodness, that was close. People may have differing opinions of Klaus’ suitability for this race, but he can certainly fly, you have to give him that. The way he navigated through the meteoroid shower was absolutely first class.",
+            "Klaus seems to be of this opinion himself. “Now I deserve a break!” he decides. “I need a coffee and a Uranus Rex bar. I want to land first, otherwise I’ll get it all over myself like I did with the potato salad!”",
+            "‘That didn’t bother you much with the last three Rex bars,’ you think to yourself. However, you have no objection to a break after this breakneck adventure.",
+            "Klaus heads for the nearest planet. The side window gives you a view of a huge chrome-plated ball. You narrow your eyes in confusion and then open them wide. You’ve never seen anything like it! The entire planet is mirrored! EVERYTHING is reflected here! As soon as you land, you immediately want to take a closer look, but Klaus stops you.",
+            "“Hey, be careful! I’ve never been here before. People aren’t always friendly towards strangers. So before you get out, take this mirror. This will allow you to examine the planet without having to step outside. Just carefully stick your hand through the door ... You never know if there is a nasty surprise hiding in a hard-to-see corner. That sort of thing is not unheard of in the depths of space.”",
+            "Now open door 10!",
+            "Behind you will find: 1 riddle card J1, 1 strange item ‘mirror’"
+          ]
+        },
+        {
+          "images": [
+            "dec-10/page2.jpg"
+          ]
+        }
+      ]
     }
   ]
 }
