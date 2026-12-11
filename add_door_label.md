@@ -14,7 +14,7 @@ Inputs: the day number `N`, and which door it is (the user usually marks it on a
 
     px0 = 80 + c*285      py0 = 85 + r*257      size 285 x 198
 
-Known doors: 1 = (c5, r2), 2 = (c2, r2), 3 = (c0, r0), 4 = (c2, r0), 5 = (c5, r3), 6 = (c4, r2), 7 = (c1, r2), 8 = (c0, r3). The slot list in `buildPlaceholder()` in `main.js` gives the rest.
+Known doors: 1 = (c5, r2), 2 = (c2, r2), 3 = (c0, r0), 4 = (c2, r0), 5 = (c5, r3), 6 = (c4, r2), 7 = (c1, r2), 8 = (c0, r3), 9 = (c2, r1), 10 = (c0, r2), 11 = (c2, r3). The slot list in `buildPlaceholder()` in `main.js` gives the rest.
 
 Look at the cell first to confirm it is the right door (symbols above the orb):
 

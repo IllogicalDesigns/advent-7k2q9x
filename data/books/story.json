@@ -325,6 +325,32 @@
           ]
         }
       ]
+    },
+    {
+      "id": "dec-11",
+      "title": "11th of December",
+      "audio": "dec-11/dec_11_narration.m4a",
+      "pages": [
+        {
+          "images": [
+            "dec-11/page1.jpg"
+          ],
+          "text": [
+            "After a little exploration on the mirror planet, you climb back into the spaceship. Klaus has polished off the last Uranus Rex bar and starts the engine. Or rather, he tries to start the engine. It just makes a few pitiful, sputtering sounds and, with a tired whine, dies completely.",
+            "“Repairs are your job – go see what’s going on!” demands Klaus and goes fishing in Tom’s provisions bag again. If he continues like this, he won’t fit behind the wheel!",
+            "You open the panel behind which the technology is located, and your fears are confirmed: Engine damage! It’s completely broken, you can see that at a glance. Strange! Even though the spaceship is quite old, it seems odd that the engine would give up so suddenly. It almost seems as if someone has meddled with it. Wait … isn’t that a footprint on the dusty ground? Has someone been in here?",
+            "Either way, the engine needs repairs. Unfortunately, you don’t have the necessary tools, let alone spare parts. But then you have an idea: Klaus’ shaving kit! You dismantle it in no time. Brilliant! You already have the first spare parts together. You should be able to do some precision engineering now.",
+            "If only you understood the gibberish in the owner’s manual. There’s a lot there about choosing the right screws, which wires you should connect together and how. A complicated-looking diagram catches your eye.",
+            "Now open door 11!",
+            "Behind you will find: 3 riddle cards K1-K3"
+          ]
+        },
+        {
+          "images": [
+            "dec-11/page2.jpg"
+          ]
+        }
+      ]
     }
   ]
 }

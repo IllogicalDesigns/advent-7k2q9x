@@ -1,0 +1,32 @@
+{
+  "title": "Door 11",
+  "text": [
+    "This is placeholder content for the eleventh door."
+  ],
+  "images": [],
+  "model": null,
+  "interact": false,
+  "items": [
+    {
+      "name": "Riddle card K1",
+      "front": "k1_front.jpg",
+      "back": "k1_back.jpg"
+    },
+    {
+      "name": "Riddle card K2",
+      "front": "k2_front.jpg",
+      "back": "k2_back.jpg"
+    },
+    {
+      "name": "Riddle card K3",
+      "front": "k3_front.jpg",
+      "back": "k3_back.jpg"
+    }
+  ],
+  "day": "December 11th",
+  "dayNum": 11,
+  "story": {
+    "id": "dec-11",
+    "title": "11th of December"
+  }
+}
