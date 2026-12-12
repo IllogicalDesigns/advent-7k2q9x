@@ -8,8 +8,15 @@ const pointers = new Map(); // pointerId -> { el, x, y }
 
 export function hideTable() { $('table-page').hidden = true; }
 
-const load = () => { try { return JSON.parse(localStorage.getItem(KEY) || '{}'); } catch { return {}; } };
-const save = () => { try { localStorage.setItem(KEY, JSON.stringify({ state, order })); } catch { /* ignore */ } };
+// The table starts fresh each day: the saved layout is stamped with the local date and dropped when the date changes.
+const today = () => { const d = new Date(); return `${d.getFullYear()}-${d.getMonth() + 1}-${d.getDate()}`; };
+const load = () => {
+  try {
+    const saved = JSON.parse(localStorage.getItem(KEY) || '{}');
+    return saved.day === today() ? saved : {};
+  } catch { return {}; }
+};
+const save = () => { try { localStorage.setItem(KEY, JSON.stringify({ day: today(), state, order })); } catch { /* ignore */ } };
 
 // list: [{ key, name, front, back? , size? }]
 export function showTable(list) {

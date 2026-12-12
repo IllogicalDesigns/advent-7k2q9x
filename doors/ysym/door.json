@@ -1,0 +1,33 @@
+{
+  "title": "Door 12",
+  "text": [
+    "This is placeholder content for the twelfth door."
+  ],
+  "images": [],
+  "model": null,
+  "interact": false,
+  "items": [
+    {
+      "name": "Strange item: puzzle 1",
+      "front": "puzzle_1.jpg"
+    },
+    {
+      "name": "Strange item: puzzle 2",
+      "front": "puzzle_2.jpg"
+    },
+    {
+      "name": "Strange item: puzzle 3",
+      "front": "puzzle_3.jpg"
+    },
+    {
+      "name": "Strange item: puzzle 4",
+      "front": "puzzle_4.jpg"
+    }
+  ],
+  "day": "December 12th",
+  "dayNum": 12,
+  "story": {
+    "id": "dec-12",
+    "title": "12th of December"
+  }
+}

@@ -351,6 +351,27 @@
           ]
         }
       ]
+    },
+    {
+      "id": "dec-12",
+      "title": "12th of December",
+      "audio": "dec-12/dec_12_narration.m4a",
+      "pages": [
+        {
+          "images": [
+            "dec-12/page1.jpg"
+          ],
+          "text": [
+            "You’re quite proud that you managed to find enough spare parts to get the engine running again. Okay, Klaus no longer has a razor … but he’ll survive!",
+            "Soon you pass a signpost with several signs, one of which says ‘Space Parking Lot’. “Wonderful,” Klaus says happily and accelerates. “It’s definitely on the race track. When I registered, I was told it was an ideal stopover.”",
+            "Out of the corner of your eye, you notice an Octopussian nearby gesticulating wildly with its eight arms, but time is running out and you really need to catch up with the others. So you rush past him with a friendly greeting. There will be an opportunity to chat another time.",
+            "You fly straight ahead for what feels like an eternity, but the space parking lot is nowhere in sight. You’re starting to ask yourself whether you should have talked to the Octopussian after all, when a planet finally appears in front of you. Klaus lands and you get out. This is not a space parking lot! You find yourself in a dense jungle. The air is humid and heavy. You are fighting your way laboriously through the house-high plants when suddenly, you are surrounded by grim-looking warriors. They point their spears at you threateningly.",
+            "The warriors talk to you agitatedly, but you understand barely anything. All you can ascertain is that the situation is dire. The warriors seem to insist that you carry out a task involving stone tablets. They give you four of them and don’t let you out of their sight. Obviously you’re supposed to do something with them …",
+            "Now open door 12!",
+            "Behind you will find: 4 strange items ‘puzzle’"
+          ]
+        }
+      ]
     }
   ]
 }
