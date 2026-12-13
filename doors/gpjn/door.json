@@ -1,0 +1,32 @@
+{
+  "title": "Door 13",
+  "text": [
+    "This is placeholder content for the thirteenth door."
+  ],
+  "images": [],
+  "model": null,
+  "interact": false,
+  "items": [
+    {
+      "name": "Riddle card L1",
+      "front": "l1_front.jpg",
+      "back": "l1_back.jpg"
+    },
+    {
+      "name": "Riddle card L2",
+      "front": "l2_front.jpg",
+      "back": "l2_back.jpg"
+    },
+    {
+      "name": "Riddle card L3",
+      "front": "l3_front.jpg",
+      "back": "l3_back.jpg"
+    }
+  ],
+  "day": "December 13th",
+  "dayNum": 13,
+  "story": {
+    "id": "dec-13",
+    "title": "13th of December"
+  }
+}

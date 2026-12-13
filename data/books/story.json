@@ -372,6 +372,29 @@
           ]
         }
       ]
+    },
+    {
+      "id": "dec-13",
+      "title": "13th of December",
+      "audio": "dec-13/dec_13_narration.m4a",
+      "pages": [
+        {
+          "images": [
+            "dec-13/page1.jpg"
+          ],
+          "text": [
+            "Thankfully, everything turned out well again. It’s hard to imagine what those warriors would have done to you and Klaus if you hadn’t figured out the riddle … but whatever. Now you’re racing back in the direction of the signpost at incredible speed. It is clear to both of you that you were on the wrong course before. Klaus slams on the brakes as he approaches the signpost. The Octopussian is still there and seems to have been waiting for you.",
+            "“If only you had spoken to me earlier,” it greets you, somewhat flippantly. “I would have told you that this signpost is misleading. Someone has deliberately changed it. Unfortunately, there is no trace of the culprit so far.”",
+            "As you look closer, you can see it too: The ‘Space Parking Lot’ sign appears to have been twisted and then fixed in the new position with adhesive tape.",
+            "The Octopussian quickly explains the right way to the space parking lot. “But if you ask me, you don’t have the slightest chance,” it says harshly. “The others all flew through here long ago. You are by far the last ones!”",
+            "“Right then” growls Klaus grimly, starting the engine and taking off. When the Octopussian is out of sight, he turns to you. “If the others are cheating, then we’ll cheat too. I’m now switching to space jump navigation so that I can make up for lost time.”",
+            "“Space jump navigation?” you ask, confused. “Does this old clunker have something as advanced as that? Why didn’t you say so earlier?”",
+            "“On one hand, because you didn’t ask,” Klaus murmurs as he extends the control panel and hands it over to you, “and on the other hand, its use is, let’s say, only permitted in … exceptional situations. Come on, you calculate the course and I’ll fly.”",
+            "Now open door 13!",
+            "Behind you will find: 3 puzzle cards L1–L3"
+          ]
+        }
+      ]
     }
   ]
 }
