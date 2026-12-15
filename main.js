@@ -391,7 +391,7 @@ canvas.addEventListener('pointerup', (ev) => {
 });
 
 // ---------- shimmer: the door(s) waiting to be opened sparkle on the box ----------
-const SHIMMER_DOORS = ['gpjn']; // only today's door sparkles; earlier unlocked doors keep a steady glow
+const SHIMMER_DOORS = ['8n4p']; // only today's door sparkles; earlier unlocked doors keep a steady glow
 const shimmer = new Map(); // id -> { plane, tex, ph }
 const calmMotion = matchMedia('(prefers-reduced-motion: reduce)').matches;
 const GLOW_LO = new THREE.Color(0x3a2a08), GLOW_HI = new THREE.Color(0x9a6e18), glowTmp = new THREE.Color();

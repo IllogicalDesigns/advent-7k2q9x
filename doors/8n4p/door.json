@@ -1,0 +1,31 @@
+{
+  "title": "Door 14",
+  "text": [
+    "This is placeholder content for the fourteenth door."
+  ],
+  "images": [],
+  "model": null,
+  "interact": false,
+  "items": [
+    {
+      "name": "Riddle card M1",
+      "front": "m1_front.jpg",
+      "back": "m1_back.jpg"
+    },
+    {
+      "name": "Riddle card M2",
+      "front": "m2_front.jpg",
+      "back": "m2_back.jpg"
+    },
+    {
+      "name": "Strange items: paper clips",
+      "front": "clips.jpg"
+    }
+  ],
+  "day": "December 14th",
+  "dayNum": 14,
+  "story": {
+    "id": "dec-14",
+    "title": "14th of December"
+  }
+}

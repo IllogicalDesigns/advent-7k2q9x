@@ -395,6 +395,32 @@
           ]
         }
       ]
+    },
+    {
+      "id": "dec-14",
+      "title": "14th of December",
+      "audio": "dec-14/dec_14_narration.m4a",
+      "pages": [
+        {
+          "images": [
+            "dec-14/page1.jpg"
+          ],
+          "text": [
+            "Klaus grins at you: “I told you that the space jump would help us to catch up.” Then he points diagonally upwards. “That’s the space parking lot!”",
+            "He’s about to fly steeply upwards when suddenly, out of nowhere, rope ladders are lowered in front of your windshield. A burly man in a uniform appears next to the spaceship. “Stop immediately,” he barks at you. “We have received a report that this spacecraft may not be in compliance with safety regulations. We shall need to investigate further. Until we get a PASS from the lab, you are prohibited from any further space travel.”",
+            "“But … !” you and Klaus shout in unison, however the safety guy just raises his index finger in reprimand and says: “Safety is of the utmost importance!” Then he points to the rope ladders: “If you really want to continue on your journey now, then go on foot and use the sky ladders. Just make sure you climb the right way, otherwise you might end up elsewhere … and Elsewhere is a pretty dark planet. You don’t want to go there, believe me.”",
+            "Completely astonished, you get out of the spaceship with Klaus and watch as the man speeds away with it.",
+            "“I want to know who ratted us out!” says Klaus, rubbing his unshaven chin. Then he reaches into his jacket pocket and hands you a telescope. “Here, take a look. This will definitely give you a better idea of which rope ladder we need to use.”",
+            "Please turn the page. Now open door 14!",
+            "Behind you will find: 2 riddle cards M1/M2, 2 strange items ‘paper clips’"
+          ]
+        },
+        {
+          "images": [
+            "dec-14/page2.jpg"
+          ]
+        }
+      ]
     }
   ]
 }
