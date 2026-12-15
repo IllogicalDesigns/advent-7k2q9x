@@ -169,6 +169,9 @@ function buildPlaceholder() {
   // door 13 is fifth column, second row
   const [door13] = slots.splice(slots.findIndex(([c, r]) => c === 4 && r === 1), 1);
   slots.splice(12, 0, door13);
+  // door 14 is last column, second row
+  const [door14] = slots.splice(slots.findIndex(([c, r]) => c === 5 && r === 1), 1);
+  slots.splice(13, 0, door14);
 
   const dw = IMG.cw / IMG.w * W, dh = IMG.ch / IMG.h * H, dd = 0.08;
   doorDefs.forEach((d, i) => {
