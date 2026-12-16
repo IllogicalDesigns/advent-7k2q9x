@@ -1,0 +1,69 @@
+{
+  "title": "Door 15",
+  "text": [
+    "This is placeholder content for the fifteenth door."
+  ],
+  "images": [],
+  "model": null,
+  "interact": false,
+  "items": [
+    {
+      "name": "Riddle card N1",
+      "front": "n1_front.jpg",
+      "back": "n1_back.jpg"
+    }
+  ],
+  "day": "December 15th",
+  "dayNum": 15,
+  "story": {
+    "id": "dec-15",
+    "title": "15th of December"
+  },
+  "tableExtras": [
+    {
+      "name": "Door 1 flap",
+      "front": "../k7x2/flap_inside.jpg",
+      "size": 0.8
+    },
+    {
+      "name": "Door 2 flap",
+      "front": "../dmt9/flap_inside.jpg",
+      "size": 0.8
+    },
+    {
+      "name": "Door 6 flap",
+      "front": "../4vu5/flap_inside.jpg",
+      "size": 0.8
+    },
+    {
+      "name": "Door 7 flap",
+      "front": "../233s/flap_inside.jpg",
+      "size": 0.8
+    },
+    {
+      "name": "Door 10 flap",
+      "front": "../dk5d/flap_inside.jpg",
+      "size": 0.8
+    },
+    {
+      "name": "Door 11 flap",
+      "front": "../ra57/flap_inside.jpg",
+      "size": 0.8
+    },
+    {
+      "name": "Door 13 flap",
+      "front": "../gpjn/flap_inside.jpg",
+      "size": 0.8
+    },
+    {
+      "name": "Door 14 flap",
+      "front": "../8n4p/flap_inside.jpg",
+      "size": 0.8
+    },
+    {
+      "name": "Door 15 flap",
+      "front": "flap_inside.jpg",
+      "size": 0.8
+    }
+  ]
+}
