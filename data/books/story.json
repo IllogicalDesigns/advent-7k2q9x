@@ -471,6 +471,56 @@
           ]
         }
       ]
+    },
+    {
+      "id": "dec-17",
+      "title": "17th of December",
+      "pages": [
+        {
+          "images": [
+            "dec-17/page1.jpg"
+          ],
+          "text": [
+            "## The Final Countdown",
+            "Part 1",
+            "You did it! You watch the planet WHAMARAM disappear from sight in the rearview mirror. Klaus pulls broccoli out of his ears, visibly relieved. Then he runs his fingers thoughtfully through his ever-growing beard. “Do you know what time it is?” he asks.",
+            "You look around for a clock and discover a variety of digital time displays. Apparently they represent the local times of the different time zones in the galaxy. Or rather, they did once. Several of the displays are currently out of order. “Is it really important to know what time it is?” you want to know. “It is existentially important,” Klaus replies emphatically, “plus I’m already flying on fumes and the fuel station closes at ten. You HAVE to find out what time it is.”",
+            "Sighing, you try to determine what times would be shown on the various displays if they weren’t broken. You have no idea how this is supposed to give you an indication of the current time where you are, but if you have learned one thing on your trip with Klaus, it’s that sometimes you just have to try and the rest will fall into place.",
+            "There is even an information sheet above the displays, maybe it will help with the task:",
+            "Please turn the page. Now open door 17!",
+            "Behind you will find: 1 riddle card P1"
+          ]
+        },
+        {
+          "images": [
+            "dec-17/page2.jpg"
+          ],
+          "text": [
+            "Nebula"
+          ]
+        }
+      ]
+    },
+    {
+      "id": "dec-18",
+      "title": "18th of December",
+      "pages": [
+        {
+          "images": [
+            "dec-18/page1.jpg"
+          ],
+          "text": [
+            "## The Great Race",
+            "Part 2",
+            "Cleverly, you deciphered and sorted the digital clocks. “Incredible!” you say, “I actually got the clocks running again. Put your foot down! It’s time we got to the gas station!”",
+            "“On it,” Klaus calls from the front. In fact, he is already travelling at speed. You almost brushed against a planet as you flew past, your spaceship was speeding along so quickly. In the rearview mirror you take a closer look at the celestial body. It seems to be an ice desert, shiny and smooth as glass. Are those penguins on the surface? How sweet!",
+            "“This is the Yeti’s home planet,” Klaus calls from the front. “I get on with him well, even if he is our competition in the race. He’s a nice guy who spends most of his time sitting in his spaceship and reading the newspaper. Maybe we’ll go visit him when this is all over.”",
+            "“Hmm, yeah, sounds good,” you answer dreamily. This ice planet looks somehow magical. Then you notice the light of a star reflected in the ice ...",
+            "Now open door 18!",
+            "Behind you will find: 2 riddle cards Q1/Q2"
+          ]
+        }
+      ]
     }
   ]
 }
