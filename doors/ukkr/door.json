@@ -1,0 +1,15 @@
+{
+  "title": "Door 17",
+  "text": [
+    "This is placeholder content for the seventeenth door."
+  ],
+  "images": [],
+  "model": null,
+  "interact": false,
+  "items": [
+    { "name": "Riddle card P1", "front": "p1_front.jpg", "back": "p1_back.jpg" }
+  ],
+  "day": "December 17th",
+  "dayNum": 17,
+  "story": { "id": "dec-17", "title": "17th of December" }
+}
