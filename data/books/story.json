@@ -521,6 +521,30 @@
           ]
         }
       ]
+    },
+    {
+      "id": "dec-19",
+      "title": "19th of December",
+      "pages": [
+        {
+          "images": [
+            "dec-19/page1.jpg"
+          ],
+          "text": [
+            "You’ve left the Yeti’s ice planet behind you and are now much closer to the gas station. Shortly before you get there, green, red and blue laser beams suddenly flash through the air. You are being shot at!",
+            "“Hold on,” Klaus shouts. He tries to steer the spaceship through the beams with a wild evasive manoeuvre. Unfortunately without success – one of the lasers hits the back of your ship. All the control diodes flicker briefly, then there is a horrendous noise as if the batteries were being ripped out of a robot droid in full operation. Then all the lights go out.",
+            "“Damn and blast,” Klaus exclaims, “Total engine failure!” Cursing softly, he pulls something out of the tangled cables under the control stick and hands it to you in the dim light coming from outside. “Here, take the motherboard. I’m afraid it’s pretty much ruined. We’ll probably have to short out a few things to get it working again. I saw a note lying around somewhere with technical tips. It will definitely help you.”",
+            "Technical tips? You hold the scorched motherboard in your hands and wonder whether it will still be of much use. On the other hand, short-circuiting contacts on the motherboard and following instructions sounds plausible. You’ve done more complicated things in this race ...",
+            "Please turn the page. Now open door 19!",
+            "Behind you will find: 2 riddle cards R1/R2"
+          ]
+        },
+        {
+          "images": [
+            "dec-19/page2.jpg"
+          ]
+        }
+      ]
     }
   ]
 }
