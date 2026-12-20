@@ -10,34 +10,34 @@
   "items": [
     {
       "name": "Riddle card A1",
-      "front": "a1_front.jpg",
-      "back": "a1_back.jpg"
+      "front": "a1_front.webp",
+      "back": "a1_back.webp"
     },
     {
       "name": "Riddle card A2",
-      "front": "a2_front.jpg",
-      "back": "a2_back.jpg"
+      "front": "a2_front.webp",
+      "back": "a2_back.webp"
     },
     {
       "name": "Strange item: coaster",
-      "front": "coaster.jpg",
+      "front": "coaster.webp",
       "tableSize": 0.55
     },
     {
       "name": "Page of ships",
-      "front": "ships.jpg",
+      "front": "ships.webp",
       "tableSize": 1.8
     },
     {
       "name": "Help book",
-      "front": "help_front.jpg",
-      "back": "help_back.jpg",
+      "front": "help_front.webp",
+      "back": "help_back.webp",
       "category": "game"
     },
     {
       "name": "Story book",
-      "front": "story_front.jpg",
-      "back": "story_back.jpg",
+      "front": "story_front.webp",
+      "back": "story_back.webp",
       "category": "game"
     }
   ],

@@ -7,8 +7,8 @@
   "model": null,
   "interact": false,
   "items": [
-    { "name": "Riddle card H1", "front": "h1_front.jpg", "back": "h1_back.jpg" },
-    { "name": "The Cube of Kubus (tap to solve)", "front": "flap_inside.jpg", "widget": "cube" }
+    { "name": "Riddle card H1", "front": "h1_front.webp", "back": "h1_back.webp" },
+    { "name": "The Cube of Kubus (tap to solve)", "front": "flap_inside.webp", "widget": "cube" }
   ],
   "day": "December 8th",
   "dayNum": 8,

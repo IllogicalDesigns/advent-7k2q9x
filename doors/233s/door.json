@@ -9,48 +9,48 @@
   "items": [
     {
       "name": "Riddle card G1: The Magician",
-      "front": "g1_front.jpg",
-      "back": "g1_back.jpg"
+      "front": "g1_front.webp",
+      "back": "g1_back.webp"
     },
     {
       "name": "Riddle card G2: The High Priestess",
-      "front": "g2_front.jpg",
-      "back": "g2_back.jpg"
+      "front": "g2_front.webp",
+      "back": "g2_back.webp"
     },
     {
       "name": "Riddle card G3: The Queen",
-      "front": "g3_front.jpg",
-      "back": "g3_back.jpg"
+      "front": "g3_front.webp",
+      "back": "g3_back.webp"
     },
     {
       "name": "Riddle card G4: The King",
-      "front": "g4_front.jpg",
-      "back": "g4_back.jpg"
+      "front": "g4_front.webp",
+      "back": "g4_back.webp"
     },
     {
       "name": "Riddle card G5: The Hierophant",
-      "front": "g5_front.jpg",
-      "back": "g5_back.jpg"
+      "front": "g5_front.webp",
+      "back": "g5_back.webp"
     },
     {
       "name": "Riddle card G6: The Lovers",
-      "front": "g6_front.jpg",
-      "back": "g6_back.jpg"
+      "front": "g6_front.webp",
+      "back": "g6_back.webp"
     },
     {
       "name": "Riddle card G7: The Chariot",
-      "front": "g7_front.jpg",
-      "back": "g7_back.jpg"
+      "front": "g7_front.webp",
+      "back": "g7_back.webp"
     },
     {
       "name": "Riddle card G8: The Power",
-      "front": "g8_front.jpg",
-      "back": "g8_back.jpg"
+      "front": "g8_front.webp",
+      "back": "g8_back.webp"
     },
     {
       "name": "Riddle card G9: The Hermit",
-      "front": "g9_front.jpg",
-      "back": "g9_back.jpg"
+      "front": "g9_front.webp",
+      "back": "g9_back.webp"
     }
   ],
   "day": "December 7th",

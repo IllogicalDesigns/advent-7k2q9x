@@ -9,13 +9,13 @@
   "items": [
     {
       "name": "Riddle card J1",
-      "front": "j1_front.jpg",
-      "back": "j1_back.jpg"
+      "front": "j1_front.webp",
+      "back": "j1_back.webp"
     },
     {
       "name": "Strange item: mirror",
-      "front": "mirror_front.jpg",
-      "back": "mirror_back.jpg"
+      "front": "mirror_front.webp",
+      "back": "mirror_back.webp"
     }
   ],
   "day": "December 10th",

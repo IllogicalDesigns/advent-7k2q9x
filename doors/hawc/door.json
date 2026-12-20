@@ -9,77 +9,77 @@
   "items": [
     {
       "name": "Riddle card i1",
-      "front": "i1_front.jpg",
-      "back": "i1_back.jpg"
+      "front": "i1_front.webp",
+      "back": "i1_back.webp"
     },
     {
       "name": "Riddle card i2",
-      "front": "i2_front.jpg",
-      "back": "i2_back.jpg"
+      "front": "i2_front.webp",
+      "back": "i2_back.webp"
     },
     {
       "name": "Riddle card i3",
-      "front": "i3_front.jpg",
-      "back": "i3_back.jpg"
+      "front": "i3_front.webp",
+      "back": "i3_back.webp"
     },
     {
       "name": "Riddle card i4",
-      "front": "i4_front.jpg",
-      "back": "i4_back.jpg"
+      "front": "i4_front.webp",
+      "back": "i4_back.webp"
     },
     {
       "name": "Riddle card i5",
-      "front": "i5_front.jpg",
-      "back": "i5_back.jpg"
+      "front": "i5_front.webp",
+      "back": "i5_back.webp"
     },
     {
       "name": "Riddle card i6",
-      "front": "i6_front.jpg",
-      "back": "i6_back.jpg"
+      "front": "i6_front.webp",
+      "back": "i6_back.webp"
     },
     {
       "name": "Strange item: meteoroid 1",
-      "front": "meteoroid1.png",
+      "front": "meteoroid1.webp",
       "tableSize": 0.5
     },
     {
       "name": "Strange item: meteoroid 2",
-      "front": "meteoroid2.png",
+      "front": "meteoroid2.webp",
       "tableSize": 0.5
     },
     {
       "name": "Strange item: meteoroid 3",
-      "front": "meteoroid3.png",
+      "front": "meteoroid3.webp",
       "tableSize": 0.5
     },
     {
       "name": "Strange item: meteoroid 4",
-      "front": "meteoroid4.png",
+      "front": "meteoroid4.webp",
       "tableSize": 0.5
     },
     {
       "name": "Strange item: meteoroid 5",
-      "front": "meteoroid5.png",
+      "front": "meteoroid5.webp",
       "tableSize": 0.5
     },
     {
       "name": "Strange item: meteoroid 6",
-      "front": "meteoroid6.png",
+      "front": "meteoroid6.webp",
       "tableSize": 0.5
     },
     {
       "name": "Strange item: meteoroid 7",
-      "front": "meteoroid7.png",
+      "front": "meteoroid7.webp",
       "tableSize": 0.5
     },
     {
       "name": "Strange item: meteoroid 8",
-      "front": "meteoroid8.png",
+      "front": "meteoroid8.webp",
       "tableSize": 0.5
     },
     {
       "name": "Strange item: meteoroid 9",
-      "front": "meteoroid9.png",
+      "front": "meteoroid9.webp",
       "tableSize": 0.5
     }
   ],

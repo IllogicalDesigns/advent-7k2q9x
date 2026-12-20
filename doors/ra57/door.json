@@ -9,18 +9,18 @@
   "items": [
     {
       "name": "Riddle card K1",
-      "front": "k1_front.jpg",
-      "back": "k1_back.jpg"
+      "front": "k1_front.webp",
+      "back": "k1_back.webp"
     },
     {
       "name": "Riddle card K2",
-      "front": "k2_front.jpg",
-      "back": "k2_back.jpg"
+      "front": "k2_front.webp",
+      "back": "k2_back.webp"
     },
     {
       "name": "Riddle card K3",
-      "front": "k3_front.jpg",
-      "back": "k3_back.jpg"
+      "front": "k3_front.webp",
+      "back": "k3_back.webp"
     }
   ],
   "day": "December 11th",

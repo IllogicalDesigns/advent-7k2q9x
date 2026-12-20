@@ -16,7 +16,7 @@ so nothing is spoiled in the repo.
     {
       "title": "...",
       "text": ["paragraph", "paragraph"],
-      "images": ["photo1.jpg"],          // files in the same folder
+      "images": ["photo1.webp"],          // files in the same folder
       "model": "item.glb",               // optional 3D viewer
       "interact": false,                 // true = load doors/<id>/interact.js
       "item": { "name": "Brass key" }    // shows in "Collected items"

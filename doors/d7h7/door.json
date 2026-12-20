@@ -9,8 +9,8 @@
   "items": [
     {
       "name": "Riddle card D1",
-      "front": "d1_front.jpg",
-      "back": "d1_back.jpg"
+      "front": "d1_front.webp",
+      "back": "d1_back.webp"
     }
   ],
   "day": "December 4th",
@@ -22,7 +22,7 @@
   "tableExtras": [
     {
       "name": "Star map page",
-      "front": "star_map.jpg",
+      "front": "star_map.webp",
       "size": 1.5
     }
   ],

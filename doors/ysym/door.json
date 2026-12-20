@@ -9,19 +9,19 @@
   "items": [
     {
       "name": "Strange item: puzzle 1",
-      "front": "puzzle_1.jpg"
+      "front": "puzzle_1.webp"
     },
     {
       "name": "Strange item: puzzle 2",
-      "front": "puzzle_2.jpg"
+      "front": "puzzle_2.webp"
     },
     {
       "name": "Strange item: puzzle 3",
-      "front": "puzzle_3.jpg"
+      "front": "puzzle_3.webp"
     },
     {
       "name": "Strange item: puzzle 4",
-      "front": "puzzle_4.jpg"
+      "front": "puzzle_4.webp"
     }
   ],
   "day": "December 12th",

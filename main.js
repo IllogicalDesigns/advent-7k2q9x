@@ -44,7 +44,7 @@ const doorDefs = await (await fetch('data/doors.json')).json();
 const itemSrc = (id, f) => (f.startsWith('data/') ? f : `doors/${id}/${f}`);
 function withStoryPage(meta) {
   if (meta.story && meta.storyPage !== false) {
-    (meta.items ||= []).push({ name: `Story page: ${meta.story.title}`, front: `data/books/story/${meta.story.id}/page2.jpg`, tableSize: 1.5 });
+    (meta.items ||= []).push({ name: `Story page: ${meta.story.title}`, front: `data/books/story/${meta.story.id}/page2.webp`, tableSize: 1.5 });
   }
   return meta;
 }
@@ -88,11 +88,11 @@ const doorCell = new Map(); // id -> patch of the calendar-face photo
 let boxDepth = null; // body depth, so the flap's rim can match it
 
 // the door face photo; it is applied to the box front and, cut up per door, to each door
-const faceTex = await new Promise((res) => new THREE.TextureLoader().load('models/box_front.jpg', (t) => {
+const faceTex = await new Promise((res) => new THREE.TextureLoader().load('models/box_front.webp', (t) => {
   t.colorSpace = THREE.SRGBColorSpace; t.anisotropy = 8; res(t);
 }, undefined, () => res(null)));
 
-const rearTex = await new Promise((res) => new THREE.TextureLoader().load('models/box_rear.jpg', (t) => {
+const rearTex = await new Promise((res) => new THREE.TextureLoader().load('models/box_rear.webp', (t) => {
   t.colorSpace = THREE.SRGBColorSpace; t.anisotropy = 8; res(t);
 }, undefined, () => res(null)));
 
@@ -121,7 +121,7 @@ for (const [id, node] of doorNodes) {
 }
 
 function buildPlaceholder() {
-  // Layout of models/box_front.jpg (1803 x 1134 px): 6 x 4 doors
+  // Layout of models/box_front.webp (1803 x 1134 px): 6 x 4 doors
   const IMG = { w: 1803, h: 1134, x0: 80, y0: 85, cw: 285, ch: 198, rowPitch: 257 };
   const H = 4.6, W = H * IMG.w / IMG.h, D = 1.2;
   boxDepth = D;
@@ -217,8 +217,8 @@ const boxBB = new THREE.Box3().setFromObject(boxRoot);
 const boxCenter = boxBB.getCenter(new THREE.Vector3());
 
 // ---------- the flap: hinged at the top, folded open so it lies in the box's plane above it ----------
-// Textures (all optional, put them in models/): flap_inner.jpg (art you see when open),
-// flap_outer.jpg (back of the lid), flap_wall.jpg (the three rim sides).
+// Textures (all optional, put them in models/): flap_inner.webp (art you see when open),
+// flap_outer.webp (back of the lid), flap_wall.webp (the three rim sides).
 const flap = buildFlap(boxBB);
 scene.add(flap);
 const allBB = boxBB.clone().union(new THREE.Box3().setFromObject(flap));
@@ -537,9 +537,9 @@ $('btn-table').addEventListener('click', () => { location.hash = '/table'; });
 // everything collected (not the game books) can be laid out on the table
 // the box pieces come first so they sit underneath: some puzzles need things placed on the box
 const BOX_PIECES = [
-  { key: 'box:front', name: 'Box: door front', front: 'models/box_front.jpg', size: 1.7 },
-  { key: 'box:cover', name: 'Box: cover', front: 'models/flap_outer.jpg', size: 1.4 },
-  { key: 'box:lid', name: 'Box: lid inner', front: 'models/flap_inner.jpg', size: 1.4 },
+  { key: 'box:front', name: 'Box: door front', front: 'models/box_front.webp', size: 1.7 },
+  { key: 'box:cover', name: 'Box: cover', front: 'models/flap_outer.webp', size: 1.4 },
+  { key: 'box:lid', name: 'Box: lid inner', front: 'models/flap_inner.webp', size: 1.4 },
 ].map((p) => ({ ...p, group: 'Box pieces', groupOrder: -1 }));
 function tableItems() {
   const out = BOX_PIECES.map((p) => ({ ...p, back: null }));
@@ -565,7 +565,7 @@ function decoderCard() {
   li.className = 'inv-card';
   const pic = document.createElement('div');
   pic.className = 'flip';
-  pic.appendChild(Object.assign(document.createElement('img'), { src: 'assets/decoder/board_front.jpg', alt: 'Decoder table', className: 'f' }));
+  pic.appendChild(Object.assign(document.createElement('img'), { src: 'assets/decoder/board_front.webp', alt: 'Decoder table', className: 'f' }));
   pic.addEventListener('click', () => { location.hash = '/decoder'; });
   li.append(pic, Object.assign(document.createElement('span'), { textContent: 'Decoder table (tap to open)' }));
   return li;
@@ -689,9 +689,9 @@ function buildFlap(bb) {
     }, undefined, () => {});
     return m;
   };
-  const inner = mat('flap_inner.jpg', 0x1b1f45, Math.PI); // turned so it reads upright once the lid is open
-  const outer = mat('flap_outer.jpg', 0x2a1a10);
-  const wall = mat('flap_wall.jpg', 0x14122a);
+  const inner = mat('flap_inner.webp', 0x1b1f45, Math.PI); // turned so it reads upright once the lid is open
+  const outer = mat('flap_outer.webp', 0x2a1a10);
+  const wall = mat('flap_wall.webp', 0x14122a);
   const edge = new THREE.MeshStandardMaterial({ color: 0x14122a });
 
   // Built as a closed lid hanging from the hinge (inner face toward the box, rim toward the box);

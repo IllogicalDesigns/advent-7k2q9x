@@ -11,9 +11,9 @@ Inputs: one photo per book page for the day, in reading order. Don't commit unle
 One folder per section under `data/books/story/` (e.g. `dec-02`):
 
     mkdir -p data/books/story/dec-02
-    magick photo1.jpg -resize 1600x -quality 82 data/books/story/dec-02/page1.jpg
+    magick photo1.jpg -resize 1600x -quality 82 data/books/story/dec-02/page1.webp
 
-Name them `page1.jpg`, `page2.jpg`, ... in reading order. A page of text comes first and an illustration-only page (such as a spaceship sheet) after it.
+Name them `page1.webp`, `page2.webp`, ... in reading order. A page of text comes first and an illustration-only page (such as a spaceship sheet) after it.
 
 ## 2. Transcribe the text
 Read each photo and type the text out (no OCR tool is installed). Keep the author's wording, punctuation and curly quotes. Photos often overlap with the next page, so transcribe each page's text only once. Flag anything unclear to the user (for example a name hidden behind a drop cap). A page with no readable text gets no `text`.
@@ -23,8 +23,8 @@ Append to `sections` (a section appears as a tab; unlisted days stay hidden unti
 
     { "id": "dec-02", "title": "2nd of December",
       "pages": [
-        { "images": ["dec-02/page1.jpg"], "text": ["paragraph one", "paragraph two"] },
-        { "images": ["dec-02/page2.jpg"] }
+        { "images": ["dec-02/page1.webp"], "text": ["paragraph one", "paragraph two"] },
+        { "images": ["dec-02/page2.webp"] }
       ] }
 
 - Each page shows its photo on the left and the text on the right (stacked on a phone). A page with only `images` shows the photo alone.

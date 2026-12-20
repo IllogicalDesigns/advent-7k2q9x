@@ -9,8 +9,8 @@
   "items": [
     {
       "name": "Riddle card N1",
-      "front": "n1_front.jpg",
-      "back": "n1_back.jpg"
+      "front": "n1_front.webp",
+      "back": "n1_back.webp"
     }
   ],
   "day": "December 15th",
@@ -22,47 +22,47 @@
   "tableExtras": [
     {
       "name": "Door 1 flap",
-      "front": "../k7x2/flap_inside.jpg",
+      "front": "../k7x2/flap_inside.webp",
       "size": 0.8
     },
     {
       "name": "Door 2 flap",
-      "front": "../dmt9/flap_inside.jpg",
+      "front": "../dmt9/flap_inside.webp",
       "size": 0.8
     },
     {
       "name": "Door 6 flap",
-      "front": "../4vu5/flap_inside.jpg",
+      "front": "../4vu5/flap_inside.webp",
       "size": 0.8
     },
     {
       "name": "Door 7 flap",
-      "front": "../233s/flap_inside.jpg",
+      "front": "../233s/flap_inside.webp",
       "size": 0.8
     },
     {
       "name": "Door 10 flap",
-      "front": "../dk5d/flap_inside.jpg",
+      "front": "../dk5d/flap_inside.webp",
       "size": 0.8
     },
     {
       "name": "Door 11 flap",
-      "front": "../ra57/flap_inside.jpg",
+      "front": "../ra57/flap_inside.webp",
       "size": 0.8
     },
     {
       "name": "Door 13 flap",
-      "front": "../gpjn/flap_inside.jpg",
+      "front": "../gpjn/flap_inside.webp",
       "size": 0.8
     },
     {
       "name": "Door 14 flap",
-      "front": "../8n4p/flap_inside.jpg",
+      "front": "../8n4p/flap_inside.webp",
       "size": 0.8
     },
     {
       "name": "Door 15 flap",
-      "front": "flap_inside.jpg",
+      "front": "flap_inside.webp",
       "size": 0.8
     }
   ]

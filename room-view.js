@@ -3,9 +3,9 @@ import * as THREE from 'three';
 // A door is a little room: five walls (back, left, right, floor, ceiling) open at the front,
 // and a flap hinged on its right edge. Textures are looked up in doors/<id>/ (names can be
 // overridden with "room": {...} in door.json):
-//   room_back.jpg room_left.jpg room_right.jpg room_floor.jpg room_ceiling.jpg
-//   flap_inside.jpg   (what you see on the back of the open flap)
-//   flap_outside.jpg  (optional; defaults to this door's patch of the calendar face)
+//   room_back.webp room_left.webp room_right.webp room_floor.webp room_ceiling.webp
+//   flap_inside.webp   (what you see on the back of the open flap)
+//   flap_outside.webp  (optional; defaults to this door's patch of the calendar face)
 const loader = new THREE.TextureLoader();
 const load = (url) => new Promise((res) => loader.load(url, (t) => {
   t.colorSpace = THREE.SRGBColorSpace; t.anisotropy = 8; res(t);
@@ -20,9 +20,9 @@ export async function buildRoom(id, meta, outsideDefault) {
   const n = (meta && meta.room) || {};
   const file = (k, d) => base + (n[k] || d);
   const [back, left, right, floor, ceil, inside, outside] = await Promise.all([
-    load(file('back', 'room_back.jpg')), load(file('left', 'room_left.jpg')), load(file('right', 'room_right.jpg')),
-    load(file('floor', 'room_floor.jpg')), load(file('ceiling', 'room_ceiling.jpg')),
-    load(file('inside', 'flap_inside.jpg')), load(file('outside', 'flap_outside.jpg')),
+    load(file('back', 'room_back.webp')), load(file('left', 'room_left.webp')), load(file('right', 'room_right.webp')),
+    load(file('floor', 'room_floor.webp')), load(file('ceiling', 'room_ceiling.webp')),
+    load(file('inside', 'flap_inside.webp')), load(file('outside', 'flap_outside.webp')),
   ]);
 
   const group = new THREE.Group();

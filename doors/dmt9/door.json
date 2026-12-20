@@ -9,32 +9,32 @@
   "items": [
     {
       "name": "Riddle card B1",
-      "front": "b1_front.jpg",
-      "back": "b1_back.jpg"
+      "front": "b1_front.webp",
+      "back": "b1_back.webp"
     },
     {
       "name": "Strange item: key 1",
-      "front": "key1.png",
+      "front": "key1.webp",
       "tableSize": 0.9
     },
     {
       "name": "Strange item: key 2",
-      "front": "key2.png",
+      "front": "key2.webp",
       "tableSize": 0.9
     },
     {
       "name": "Strange item: key 3",
-      "front": "key3.png",
+      "front": "key3.webp",
       "tableSize": 0.9
     },
     {
       "name": "Strange item: key 4",
-      "front": "key4.png",
+      "front": "key4.webp",
       "tableSize": 0.9
     },
     {
       "name": "Strange item: key 5",
-      "front": "key5.png",
+      "front": "key5.webp",
       "tableSize": 0.9
     }
   ],
@@ -47,7 +47,7 @@
   "tableExtras": [
     {
       "name": "Wiring page",
-      "front": "wiring.jpg",
+      "front": "wiring.webp",
       "size": 1.5
     }
   ],

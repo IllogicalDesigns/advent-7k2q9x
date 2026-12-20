@@ -7,8 +7,8 @@
   "model": null,
   "interact": false,
   "items": [
-    { "name": "Riddle card R1", "front": "r1_front.jpg", "back": "r1_back.jpg" },
-    { "name": "Riddle card R2", "front": "r2_front.jpg", "back": "r2_back.jpg" }
+    { "name": "Riddle card R1", "front": "r1_front.webp", "back": "r1_back.webp" },
+    { "name": "Riddle card R2", "front": "r2_front.webp", "back": "r2_back.webp" }
   ],
   "day": "December 19th",
   "dayNum": 19,

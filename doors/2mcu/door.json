@@ -7,10 +7,10 @@
   "model": null,
   "interact": false,
   "items": [
-    { "name": "Christmas song card O1", "front": "o1_front.jpg", "back": "o1_back.jpg" },
-    { "name": "Christmas song card O2", "front": "o2_front.jpg", "back": "o2_back.jpg" },
-    { "name": "Christmas song card O3", "front": "o3_front.jpg", "back": "o3_back.jpg" },
-    { "name": "Christmas song card O4", "front": "o4_front.jpg", "back": "o4_back.jpg" }
+    { "name": "Christmas song card O1", "front": "o1_front.webp", "back": "o1_back.webp" },
+    { "name": "Christmas song card O2", "front": "o2_front.webp", "back": "o2_back.webp" },
+    { "name": "Christmas song card O3", "front": "o3_front.webp", "back": "o3_back.webp" },
+    { "name": "Christmas song card O4", "front": "o4_front.webp", "back": "o4_back.webp" }
   ],
   "day": "December 16th",
   "dayNum": 16,

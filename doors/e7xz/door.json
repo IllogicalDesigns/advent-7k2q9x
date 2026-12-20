@@ -8,8 +8,8 @@
   "interact": false,
   "storyPage": false,
   "items": [
-    { "name": "Riddle card Q1", "front": "q1_front.jpg", "back": "q1_back.jpg" },
-    { "name": "Riddle card Q2", "front": "q2_front.jpg", "back": "q2_back.jpg" }
+    { "name": "Riddle card Q1", "front": "q1_front.webp", "back": "q1_back.webp" },
+    { "name": "Riddle card Q2", "front": "q2_front.webp", "back": "q2_back.webp" }
   ],
   "day": "December 18th",
   "dayNum": 18,

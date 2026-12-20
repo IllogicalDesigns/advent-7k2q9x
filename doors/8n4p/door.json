@@ -9,17 +9,17 @@
   "items": [
     {
       "name": "Riddle card M1",
-      "front": "m1_front.jpg",
-      "back": "m1_back.jpg"
+      "front": "m1_front.webp",
+      "back": "m1_back.webp"
     },
     {
       "name": "Riddle card M2",
-      "front": "m2_front.jpg",
-      "back": "m2_back.jpg"
+      "front": "m2_front.webp",
+      "back": "m2_back.webp"
     },
     {
       "name": "Strange items: paper clips",
-      "front": "clips.jpg"
+      "front": "clips.webp"
     }
   ],
   "day": "December 14th",
