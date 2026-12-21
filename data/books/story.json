@@ -545,6 +545,28 @@
           ]
         }
       ]
+    },
+    {
+      "id": "dec-20",
+      "title": "20th of December",
+      "pages": [
+        {
+          "images": [
+            "dec-20/page1.webp"
+          ],
+          "text": [
+            "You lean back in your seat, relieved and also a little proud. You actually managed it, albeit with rather rustic methods. That was a close shave.",
+            "And it remains close, because after the evasive manoeuvre you have finally run out of fuel. You barely reach the space gas station. Klaus lets out a sigh of relief and glides down to the gas pump. Done! You quickly get out and grab the nozzle, but nothing happens. Not a single drop comes out.",
+            "“I’m really sorry,” mumbles the gas station attendant who has just come out of his sales booth. “Fifteen minutes ago a customer bought the entire supply. Everything! I’ve never seen anything like it. Put a lot of money on the counter and had all the fuel filled into canisters. I was surprised that he didn’t fill up a vehicle. But of course it’s none of my business … ”",
+            "Klaus looks at you. “Sabotage!” he says darkly. “And I wouldn’t be surprised if that was the same person who shot laser beams at us before! What did the guy look like?” The gas station attendant shrugs his shoulders: “I’m not even sure if it was a man or a woman. They had a coat closed all the way up and just whispered quietly. Sorry!” “What do we do now?” you ask Klaus worriedly. “Well there’s nothing else for it: We shall brew our own fuel! It’s not exactly rocket science. We can find everything we need on the shelves in the store. I just need to remind myself which ingredients to mix together …”"
+          ]
+        },
+        {
+          "images": [
+            "dec-20/page2.webp"
+          ]
+        }
+      ]
     }
   ]
 }

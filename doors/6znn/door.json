@@ -1,0 +1,27 @@
+{
+  "title": "Door 20",
+  "text": [
+    "This is placeholder content for the twentieth door."
+  ],
+  "images": [],
+  "model": null,
+  "interact": false,
+  "items": [
+    {
+      "name": "Riddle card S1",
+      "front": "s1_front.webp",
+      "back": "s1_back.webp"
+    },
+    {
+      "name": "Riddle card S2",
+      "front": "s2_front.webp",
+      "back": "s2_back.webp"
+    }
+  ],
+  "day": "December 20th",
+  "dayNum": 20,
+  "story": {
+    "id": "dec-20",
+    "title": "20th of December"
+  }
+}
