@@ -1,0 +1,46 @@
+{
+  "title": "Door 21",
+  "text": [
+    "This is placeholder content for the twenty-first door."
+  ],
+  "images": [],
+  "model": null,
+  "interact": false,
+  "items": [
+    {
+      "name": "Tool: push pin",
+      "front": "push_pin.webp",
+      "tableSize": 0.5
+    },
+    {
+      "name": "Strange item: lever 1",
+      "front": "lever1.webp"
+    },
+    {
+      "name": "Strange item: lever 2",
+      "front": "lever2.webp"
+    },
+    {
+      "name": "Strange item: lever 3",
+      "front": "lever3.webp"
+    },
+    {
+      "name": "Strange item: gloves",
+      "front": "gloves.webp"
+    },
+    {
+      "name": "Strange item: trousers",
+      "front": "trousers.webp"
+    },
+    {
+      "name": "Strange item: scarf",
+      "front": "scarf.webp"
+    }
+  ],
+  "day": "December 21st",
+  "dayNum": 21,
+  "story": {
+    "id": "dec-21",
+    "title": "21st of December"
+  }
+}
