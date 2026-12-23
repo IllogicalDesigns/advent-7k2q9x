@@ -1,0 +1,36 @@
+{
+  "title": "Door 22",
+  "text": [
+    "This is placeholder content for the twenty-second door."
+  ],
+  "images": [],
+  "model": null,
+  "interact": false,
+  "items": [
+    {
+      "name": "Riddle card T1",
+      "front": "t1_front.webp",
+      "back": "t1_back.webp"
+    },
+    {
+      "name": "Riddle card T2",
+      "front": "t2_front.webp",
+      "back": "t2_back.webp"
+    },
+    {
+      "name": "Strange item: parchment",
+      "front": "parchment.webp"
+    },
+    {
+      "name": "Strange item: gift ribbons",
+      "front": "gift_ribbons.webp",
+      "tableSize": 0.5
+    }
+  ],
+  "day": "December 22nd",
+  "dayNum": 22,
+  "story": {
+    "id": "dec-22",
+    "title": "22nd of December"
+  }
+}

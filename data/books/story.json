@@ -596,6 +596,34 @@
           ]
         }
       ]
+    },
+    {
+      "id": "dec-22",
+      "title": "22nd of December",
+      "pages": [
+        {
+          "images": [
+            "dec-22/page1.webp"
+          ],
+          "text": [
+            "Luckily, you managed to activate the heat shield and were able to leave Etna-Na. And even though you hardly thought it possible, Klaus’s tuning attempts actually seem to have achieved something. Your craft is coping much better with the new fuel and you are flying almost smoothly.",
+            "Suddenly the pale lady’s hot air balloon appears in front of you. “Look at Elfine,” Klaus hisses through gritted teeth. “I wouldn’t be surprised if SHE shot at us and then bought the fuel from under our noses.” “Elfine?” you ask, confused. You didn’t realise that Klaus was on first-name terms with the competitor. “Yes, Elfine. You probably only know her by her stage name: Elfine, the Tooth Fairy!” Suddenly the penny drops. The flashy hat, the tooth-shaped hot air balloon! Of course she is the tooth fairy.",
+            "“She’s taking part in the Le Monde race?” you ask, a little surprised. “Yeah, sure,” Klaus replies. “Elfine likes to take part in anything that gives her a bit of a change from her tasteless job. Whenever a child loses their first tooth, Elfine has to bring them a gift. Think about what a hassle that is! Get presents, wrap presents, fly to the children, wait until late at night when everyone is asleep, drop off presents, and then go back home … super stressful! You should do your research properly when choosing a career, that’s all I can say. Ok, now we’re almost level with the balloon. I’ll deal with her!”",
+            "Please turn the page."
+          ]
+        },
+        {
+          "images": [
+            "dec-22/page2.webp"
+          ],
+          "text": [
+            "Klaus leans casually out of the side window and confronts the tooth fairy with his suspicions. But she is visibly shocked. She had nothing to do with either the laser beam attack or the fuel incident. “However,” she adds, batting her eyelashes, “I may have observed something interesting … If you help me wrap the present for the next child, then I might have some useful news for you.”",
+            "“Hand it over,” says Klaus without hesitation, so Elfine passes him the gift box, ribbon and the paper.",
+            "Now open door 22!",
+            "Behind you will find: 2 riddle cards T1/T2, 2 strange items ‘gift ribbon’, 1 strange item ‘parchment’"
+          ]
+        }
+      ]
     }
   ]
 }
