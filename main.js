@@ -196,6 +196,10 @@ function buildPlaceholder() {
   // door 22 is fourth column, top row; the rest follow in order
   const [door22] = slots.splice(slots.findIndex(([c, r]) => c === 3 && r === 0), 1);
   slots.splice(21, 0, door22);
+  // door 23 is second column, second row; the rest follow in order
+  const [door23] = slots.splice(slots.findIndex(([c, r]) => c === 1 && r === 1), 1);
+  slots.splice(22, 0, door23);
+
   const dw = IMG.cw / IMG.w * W, dh = IMG.ch / IMG.h * H, dd = 0.08;
   doorDefs.forEach((d, i) => {
     const [c, r] = slots[i];
@@ -417,7 +421,7 @@ canvas.addEventListener('pointerup', (ev) => {
 });
 
 // ---------- shimmer: the door(s) waiting to be opened sparkle on the box ----------
-const SHIMMER_DOORS = ['7vus']; // only today's door sparkles; earlier unlocked doors keep a steady glow
+const SHIMMER_DOORS = ['436w']; // only today's door sparkles; earlier unlocked doors keep a steady glow
 const shimmer = new Map(); // id -> { plane, tex, ph }
 const calmMotion = matchMedia('(prefers-reduced-motion: reduce)').matches;
 const GLOW_LO = new THREE.Color(0x3a2a08), GLOW_HI = new THREE.Color(0x9a6e18), glowTmp = new THREE.Color();

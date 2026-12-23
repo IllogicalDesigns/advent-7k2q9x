@@ -1,0 +1,21 @@
+{
+  "title": "Door 23",
+  "text": [
+    "This is placeholder content for the twenty-third door."
+  ],
+  "images": [],
+  "model": null,
+  "interact": false,
+  "items": [
+    {
+      "name": "Strange item: DIY airbag",
+      "front": "airbag.webp"
+    }
+  ],
+  "day": "December 23rd",
+  "dayNum": 23,
+  "story": {
+    "id": "dec-23",
+    "title": "23rd of December"
+  }
+}
